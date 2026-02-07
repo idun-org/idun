@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+	--bg: #0a0a0f;
+	--surface: #12121a;
+	--surface-hover: #1a1a25;
+	--border: #2a2a3a;
+	--border-active: #4a6fa5;
+	--text: #e8e8f0;
+	--text-muted: #8888a0;
+	--text-dim: #5a5a70;
+	--accent: #4a6fa5;
+	--accent-light: #6b8fc5;
+	--eudi: #2d8a6e;
+	--eudi-light: #3aab89;
+	--activitypub: #7b5ea7;
+	--activitypub-light: #9b7ec7;
+	--idun: #c4873a;
+	--idun-light: #e0a050;
+	--app: #a85454;
+	--app-light: #c87070;
+}
+
+*,
+*::before,
+*::after {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+html {
+	background: var(--bg);
+	color: var(--text);
+	font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, monospace;
+	font-size: 16px;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+body {
+	min-height: 100vh;
+	background: var(--bg);
+}
+
+::selection {
+	background: var(--idun);
+	color: var(--bg);
+}
