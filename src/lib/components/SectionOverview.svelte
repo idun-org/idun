@@ -5,7 +5,8 @@
 	<p class="intro">
 		Idun is an open protocol that bridges verified identity and social identity on the federated web.
 		It defines how platforms issue, share, and verify social trust credentials — built on EUDI Wallet
-		standards and ActivityPub federation.
+		standards, decentralised identifiers, and both ActivityPub and AT Protocol federation. It is
+		protocol-agnostic by design: one identity, any network.
 	</p>
 
 	<div class="columns">
