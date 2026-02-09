@@ -8,6 +8,7 @@
 	import SectionCredentials from '$lib/components/SectionCredentials.svelte';
 	import SectionStandards from '$lib/components/SectionStandards.svelte';
 	import SectionRoadmap from '$lib/components/SectionRoadmap.svelte';
+	import SectionOpenQuestions from '$lib/components/SectionOpenQuestions.svelte';
 
 	let activeSection = $state('overview');
 
@@ -18,6 +19,7 @@
 		resilience: SectionResilience,
 		credentials: SectionCredentials,
 		standards: SectionStandards,
+		open: SectionOpenQuestions,
 		roadmap: SectionRoadmap
 	};
 </script>
@@ -33,7 +35,9 @@
 
 			<div class="legend">
 				<LayerTag color="var(--eudi)" label="EUDI / Identity" />
+				<LayerTag color="var(--did)" label="DID Identity" />
 				<LayerTag color="var(--activitypub)" label="ActivityPub" />
+				<LayerTag color="var(--atproto)" label="AT Protocol" />
 				<LayerTag color="var(--idun)" label="Idun protocol" />
 				<LayerTag color="var(--app)" label="Applications" />
 			</div>
