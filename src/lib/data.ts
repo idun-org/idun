@@ -336,15 +336,16 @@ export const roadmap = [
 export type Section = {
 	id: string;
 	title: string;
+	path: string;
 };
 
 export const sections: Section[] = [
-	{ id: 'overview', title: 'Protocol overview' },
-	{ id: 'stack', title: 'The six layers' },
-	{ id: 'flow', title: 'User flows' },
-	{ id: 'resilience', title: 'Resilience model' },
-	{ id: 'credentials', title: 'Credential types' },
-	{ id: 'standards', title: 'Standards & specs' },
-	{ id: 'open', title: 'Open questions' },
-	{ id: 'roadmap', title: 'Phased roadmap' }
+	{ id: 'overview', title: 'Protocol overview', path: '/' },
+	{ id: 'stack', title: 'The six layers', path: '/stack' },
+	{ id: 'flow', title: 'User flows', path: '/flow' },
+	{ id: 'resilience', title: 'Resilience model', path: '/resilience' },
+	{ id: 'credentials', title: 'Credential types', path: '/credentials' },
+	{ id: 'standards', title: 'Standards & specs', path: '/standards' },
+	{ id: 'open', title: 'Open questions', path: '/open' },
+	{ id: 'roadmap', title: 'Phased roadmap', path: '/roadmap' }
 ];
