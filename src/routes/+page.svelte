@@ -65,7 +65,7 @@
 		</main>
 
 		<footer>
-			<span>idun.org — open protocol, open source</span>
+			<span><a href="https://github.com/idun-corp" target="_blank" rel="noopener noreferrer">GitHub</a> — open protocol, open source</span>
 			<span>Draft — February 2026</span>
 		</footer>
 	</div>
@@ -167,5 +167,14 @@
 		color: var(--text-dim);
 		display: flex;
 		justify-content: space-between;
+	}
+
+	footer a {
+		color: var(--text-muted);
+		text-decoration: none;
+	}
+
+	footer a:hover {
+		text-decoration: underline;
 	}
 </style>

@@ -179,13 +179,15 @@ export const standards = [
 		name: 'W3C ActivityPub',
 		role: 'Federation protocol for social interactions — fediverse/Mastodon ecosystem',
 		tags: [{ color: 'var(--activitypub)', label: 'Federation' }],
-		spec: 'W3C Recommendation'
+		spec: 'W3C Recommendation',
+		url: 'https://www.w3.org/TR/activitypub/'
 	},
 	{
 		name: 'AT Protocol',
 		role: 'Federation protocol with portable data repositories — Bluesky ecosystem',
 		tags: [{ color: 'var(--atproto)', label: 'Federation' }],
-		spec: 'Bluesky PBC'
+		spec: 'Bluesky PBC',
+		url: 'https://atproto.com/'
 	},
 	{
 		name: 'W3C Decentralised Identifiers (DIDs)',
@@ -194,13 +196,15 @@ export const standards = [
 			{ color: 'var(--did)', label: 'Identity' },
 			{ color: 'var(--idun)', label: 'Idun' }
 		],
-		spec: 'W3C Recommendation'
+		spec: 'W3C Recommendation',
+		url: 'https://www.w3.org/TR/did-core/'
 	},
 	{
 		name: 'W3C Verifiable Credentials v2.0',
 		role: 'Data model for all Idun credentials',
 		tags: [{ color: 'var(--idun)', label: 'Idun' }],
-		spec: 'W3C Recommendation'
+		spec: 'W3C Recommendation',
+		url: 'https://www.w3.org/TR/vc-data-model-2.0/'
 	},
 	{
 		name: 'OpenID4VCI / OpenID4VP',
@@ -209,7 +213,8 @@ export const standards = [
 			{ color: 'var(--eudi)', label: 'EUDI' },
 			{ color: 'var(--idun)', label: 'Idun' }
 		],
-		spec: 'OpenID Foundation'
+		spec: 'OpenID Foundation',
+		url: 'https://openid.net/sg/openid4vc/'
 	},
 	{
 		name: 'SD-JWT (Selective Disclosure JWT)',
@@ -218,19 +223,22 @@ export const standards = [
 			{ color: 'var(--eudi)', label: 'EUDI' },
 			{ color: 'var(--idun)', label: 'Idun' }
 		],
-		spec: 'IETF Draft'
+		spec: 'IETF Draft',
+		url: 'https://datatracker.ietf.org/doc/draft-ietf-oauth-selective-disclosure-jwt/'
 	},
 	{
 		name: 'WebFinger (RFC 7033)',
 		role: 'Discovery — resolve @handle to DID, actor URI, and Idun credentials',
 		tags: [{ color: 'var(--activitypub)', label: 'Discovery' }],
-		spec: 'IETF RFC'
+		spec: 'IETF RFC',
+		url: 'https://datatracker.ietf.org/doc/html/rfc7033'
 	},
 	{
 		name: 'EUDI ARF (Architecture Reference Framework)',
 		role: 'EU specification for wallet interoperability and credential exchange',
 		tags: [{ color: 'var(--eudi)', label: 'EUDI' }],
-		spec: 'EU Commission'
+		spec: 'EU Commission',
+		url: 'https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework'
 	}
 ];
 
