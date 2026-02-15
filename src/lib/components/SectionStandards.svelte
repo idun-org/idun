@@ -7,7 +7,11 @@
 	{#each standards as standard}
 		<div class="protocol">
 			<div class="protocol-header">
-				<span class="protocol-name">{standard.name}</span>
+				{#if standard.url}
+					<a class="protocol-name" href={standard.url} target="_blank" rel="noopener noreferrer">{standard.name}</a>
+				{:else}
+					<span class="protocol-name">{standard.name}</span>
+				{/if}
 				{#if standard.spec}
 					<span class="protocol-spec">{standard.spec}</span>
 				{/if}
@@ -47,6 +51,11 @@
 		font-size: 13px;
 		font-weight: 600;
 		color: var(--text);
+		text-decoration: none;
+	}
+
+	a.protocol-name:hover {
+		text-decoration: underline;
 	}
 
 	.protocol-spec {
