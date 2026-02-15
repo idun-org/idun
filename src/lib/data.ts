@@ -88,7 +88,7 @@ export const flows = [
 	{
 		title: 'Cross-protocol interaction',
 		steps: [
-			{ actor: 'User A', action: 'On Inlägg (ActivityPub), verified via Idun with DID did:web:idun.so:alfred' },
+			{ actor: 'User A', action: 'On Inlägg (ActivityPub), verified via Idun with DID did:web:idun.org:alfred' },
 			{ actor: 'User B', action: 'On Bluesky (AT Protocol), verified via Idun with DID did:plc:xyz789' },
 			{ actor: 'Bridge', action: 'Bridgyfed or similar bridge translates AP ↔ AT Proto interactions. Both users\' Idun verification status is visible across the bridge.' },
 			{ actor: 'User A', action: 'Sees User B as a verified human with 18 months of reputation — trust signal works regardless of which protocol each user is on' }
@@ -113,7 +113,7 @@ export const resilience = [
 		scenario: 'The Idun organisation ceases to exist',
 		survives:
 			'The open protocol spec. The open-source reference implementation. All existing credentials (self-contained, cryptographically verifiable). The federated network of nodes run by others.',
-		atRisk: 'The idun.so website and any flagship services. The protocol lives on like RSS lives on without Netscape.'
+		atRisk: 'The idun.org website and any flagship services. The protocol lives on like RSS lives on without Netscape.'
 	},
 	{
 		scenario: 'Your device is lost',
