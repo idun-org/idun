@@ -34,12 +34,13 @@
 			<p class="subtitle">Portable, verified social identity for the federated web</p>
 
 			<div class="legend">
-				<LayerTag color="var(--eudi)" label="EUDI / Identity" />
-				<LayerTag color="var(--did)" label="DID Identity" />
-				<LayerTag color="var(--activitypub)" label="ActivityPub" />
-				<LayerTag color="var(--atproto)" label="AT Protocol" />
+				<LayerTag color="var(--identity)" label="Identity" />
+				<LayerTag color="var(--eudi)" label="Eudi" />
+				<LayerTag color="var(--did)" label="Did" />
+				<LayerTag color="var(--activitypub)" label="Activitypub" />
+				<LayerTag color="var(--atproto)" label="At protocol" />
 				<LayerTag color="var(--idun)" label="Idun protocol" />
-				<LayerTag color="var(--app)" label="Applications" />
+				<LayerTag color="var(--app)" label="Open source" />
 			</div>
 		</header>
 
