@@ -65,7 +65,7 @@
 		</main>
 
 		<footer>
-			<span>idun.so — open protocol, open source</span>
+			<span>idun.org — open protocol, open source</span>
 			<span>Draft — February 2026</span>
 		</footer>
 	</div>
