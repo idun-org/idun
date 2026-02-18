@@ -41,7 +41,7 @@
 		font-size: 11px;
 		color: var(--layer-color);
 		font-weight: 700;
-		font-family: 'JetBrains Mono', monospace;
+		font-family: 'Lilex', monospace;
 	}
 
 	.layer-name {
@@ -60,6 +60,6 @@
 	.layer-examples {
 		font-size: 11px;
 		color: var(--text-dim);
-		font-family: 'JetBrains Mono', monospace;
+		font-family: 'Lilex', monospace;
 	}
 </style>

@@ -64,7 +64,7 @@
 	.step-actor {
 		font-size: 11px;
 		font-weight: 600;
-		font-family: 'JetBrains Mono', monospace;
+		font-family: 'Lilex', monospace;
 	}
 
 	.step-action {

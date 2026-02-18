@@ -44,7 +44,7 @@
 	.phase-time {
 		font-size: 11px;
 		color: var(--phase-color);
-		font-family: 'JetBrains Mono', monospace;
+		font-family: 'Lilex', monospace;
 		font-weight: 600;
 	}
 

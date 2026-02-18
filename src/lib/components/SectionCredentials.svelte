@@ -51,7 +51,7 @@
 		font-size: 13px;
 		font-weight: 600;
 		color: var(--idun-light);
-		font-family: 'JetBrains Mono', monospace;
+		font-family: 'Lilex', monospace;
 		margin-bottom: 8px;
 	}
 

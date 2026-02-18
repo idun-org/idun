@@ -96,7 +96,7 @@
 		letter-spacing: -0.02em;
 		color: var(--text);
 		margin: 0;
-		font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+		font-family: 'Lilex', 'SF Mono', 'Fira Code', Menlo, monospace;
 	}
 
 	h1 a {
@@ -134,7 +134,7 @@
 	.nav-btn {
 		padding: 6px 14px;
 		font-size: 12px;
-		font-family: 'JetBrains Mono', monospace;
+		font-family: 'Lilex', monospace;
 		background: transparent;
 		color: var(--text-dim);
 		border: 1px solid transparent;
