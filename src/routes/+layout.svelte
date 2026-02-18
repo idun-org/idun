@@ -58,7 +58,7 @@
 
 		<footer>
 			<span>
-				<a href="https://github.com/idun-corp" target="_blank" rel="noopener noreferrer">GitHub</a> — open protocol, open source
+				<a href="https://github.com/idun-org" target="_blank" rel="noopener noreferrer">GitHub</a> — open protocol, open source
 			</span>
 			<span>
 				By <a href="https://alfrednerstu.com" target="_blank" rel="noopener noreferrer">Alfred Nerstu</a>
