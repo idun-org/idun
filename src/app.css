@@ -1,30 +1,34 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+@import '@fontsource/lilex/300.css';
+@import '@fontsource/lilex/400.css';
+@import '@fontsource/lilex/500.css';
+@import '@fontsource/lilex/600.css';
+@import '@fontsource/lilex/700.css';
 
 :root {
-	--bg: #0a0a0f;
-	--surface: #12121a;
-	--surface-hover: #1a1a25;
-	--border: #2a2a3a;
-	--border-active: #4a6fa5;
-	--text: #e8e8f0;
-	--text-muted: #8888a0;
-	--text-dim: #5a5a70;
-	--accent: #4a6fa5;
-	--accent-light: #6b8fc5;
-	--eudi: #2d8a6e;
-	--eudi-light: #3aab89;
-	--activitypub: #7b5ea7;
-	--activitypub-light: #9b7ec7;
-	--idun: #c4873a;
-	--idun-light: #e0a050;
-	--atproto: #3b82c4;
-	--atproto-light: #5ba0e0;
-	--did: #b8963e;
-	--did-light: #d4b050;
-	--app: #a85454;
-	--app-light: #c87070;
-	--identity: #5a7d9a;
-	--identity-light: #7a9dba;
+	--bg: #552B3B;
+	--surface: #63354A;
+	--surface-hover: #724058;
+	--border: #8A5A6E;
+	--border-active: #B1AAD3;
+	--text: #B1AAD3;
+	--text-muted: #9590B0;
+	--text-dim: #7A7095;
+	--accent: #B1AAD3;
+	--accent-light: #C8C2E0;
+	--eudi: #5EAA8D;
+	--eudi-light: #7CC4A8;
+	--activitypub: #9B7EC7;
+	--activitypub-light: #B89ADA;
+	--idun: #D4A05A;
+	--idun-light: #E4B87A;
+	--atproto: #6BA0D4;
+	--atproto-light: #8BB8E4;
+	--did: #D4B87A;
+	--did-light: #E4CC9A;
+	--app: #C87070;
+	--app-light: #DA8A8A;
+	--identity: #7A9DBA;
+	--identity-light: #9AB8D0;
 }
 
 *,
@@ -38,7 +42,7 @@
 html {
 	background: var(--bg);
 	color: var(--text);
-	font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', Menlo, monospace;
+	font-family: 'Lilex', 'SF Mono', 'Fira Code', Menlo, monospace;
 	font-size: 16px;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
