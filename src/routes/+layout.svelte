@@ -1,10 +1,17 @@
 <script lang="ts">
 	import '../app.css';
+	import { onMount } from 'svelte'
 	import { page } from '$app/state';
 	import { sections } from '$lib/data';
 	import LayerTag from '$lib/components/LayerTag.svelte';
 
 	let { children } = $props()
+
+	onMount(() => {
+		if (window.EmailOctopusForm) {
+			window.EmailOctopusForm.init()
+		}
+	})
 </script>
 
 <svelte:head>
@@ -69,7 +76,6 @@
 				data-message-invalid-parameters-error="This form has missing or invalid fields."
 				data-message-unknown-error="Sorry, an unknown error occurred. Please try again later."
 				class="emailoctopus-form"
-				data-sveltekit-reload
 			>
 				<label for="field_0">Stay updated on Idun protocol development</label>
 				<div class="emailoctopus-form-row">
