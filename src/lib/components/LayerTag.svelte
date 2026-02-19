@@ -9,9 +9,9 @@
 <style>
 	.tag {
 		display: inline-block;
-		padding: 2px 8px;
+		padding: .125rem .5rem;
 		border-radius: 3px;
-		font-size: 10px;
+		font-size: .75rem;
 		font-weight: 600;
 		letter-spacing: 0.08em;
 		text-transform: uppercase;

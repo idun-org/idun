@@ -19,11 +19,11 @@
 	.stack {
 		display: flex;
 		flex-direction: column;
-		gap: 4px;
+		gap: .25rem;
 	}
 
 	.layer {
-		padding: 16px;
+		padding: 1rem;
 		background: var(--surface);
 		border-radius: 6px;
 		border: 1px solid color-mix(in srgb, var(--layer-color) 20%, transparent);
@@ -33,32 +33,32 @@
 	.layer-header {
 		display: flex;
 		align-items: center;
-		gap: 10px;
-		margin-bottom: 6px;
+		gap: .5rem;
+		margin-bottom: .5rem;
 	}
 
 	.layer-num {
-		font-size: 11px;
+		font-size: .875rem;
 		color: var(--layer-color);
 		font-weight: 700;
 		font-family: 'Lilex', monospace;
 	}
 
 	.layer-name {
-		font-size: 14px;
+		font-size: .875rem;
 		font-weight: 600;
 		color: var(--text);
 	}
 
 	.layer-detail {
-		font-size: 12px;
+		font-size: .875rem;
 		color: var(--text-muted);
 		line-height: 1.6;
-		margin-bottom: 8px;
+		margin-bottom: .5rem;
 	}
 
 	.layer-examples {
-		font-size: 11px;
+		font-size: .875rem;
 		color: var(--text-dim);
 		font-family: 'Lilex', monospace;
 	}
