@@ -9,7 +9,7 @@
 <style>
 	.tag {
 		display: inline-block;
-		padding: .125rem .5rem;
+		padding: .25rem .75rem;
 		border-radius: 3px;
 		font-size: .75rem;
 		font-weight: 600;
