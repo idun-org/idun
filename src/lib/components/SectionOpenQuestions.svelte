@@ -65,7 +65,7 @@
 		font-weight: 600;
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
-		padding: .125rem .5rem;
+		padding: .25rem .75rem;
 		border-radius: 3px;
 	}
 

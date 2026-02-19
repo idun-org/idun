@@ -175,7 +175,7 @@
 	}
 
 	.nav-btn {
-		padding: .5rem 1rem;
+		padding: .25rem .75rem;
 		font-size: .75rem;
 		font-family: 'Lilex', monospace;
 		background: transparent;
