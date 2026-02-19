@@ -30,11 +30,11 @@
 	.standards {
 		display: flex;
 		flex-direction: column;
-		gap: 10px;
+		gap: .5rem;
 	}
 
 	.protocol {
-		padding: 12px 16px;
+		padding: 1rem;
 		background: var(--surface);
 		border-radius: 6px;
 		border: 1px solid var(--border);
@@ -44,11 +44,11 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		margin-bottom: 4px;
+		margin-bottom: .5rem;
 	}
 
 	.protocol-name {
-		font-size: 13px;
+		font-size: .875rem;
 		font-weight: 600;
 		color: var(--text);
 		text-decoration: none;
@@ -59,19 +59,19 @@
 	}
 
 	.protocol-spec {
-		font-size: 10px;
+		font-size: .875rem;
 		color: var(--text-dim);
 	}
 
 	.protocol-role {
-		font-size: 12px;
+		font-size: .875rem;
 		color: var(--text-muted);
-		margin-bottom: 8px;
+		margin-bottom: .5rem;
 	}
 
 	.protocol-tags {
 		display: flex;
-		gap: 6px;
+		gap: .5rem;
 		flex-wrap: wrap;
 	}
 </style>

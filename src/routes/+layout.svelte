@@ -76,24 +76,23 @@
 	.container {
 		max-width: 820px;
 		margin: 0 auto;
-		padding: 32px 20px;
+		padding: 1.5rem 1rem;
 	}
 
 	header {
-		margin-bottom: 32px;
+		margin-bottom: 1.5rem;
 	}
 
 	.title-row {
 		display: flex;
 		align-items: baseline;
-		gap: 12px;
-		margin-bottom: 4px;
+		gap: .5rem;
+		margin-bottom: .5rem;
 	}
 
 	h1 {
-		font-size: 28px;
-		font-weight: 300;
-		letter-spacing: -0.02em;
+		font-size: 2rem;
+		font-weight: 500;
 		color: var(--text);
 		margin: 0;
 		font-family: 'Lilex', 'SF Mono', 'Fira Code', Menlo, monospace;
@@ -105,35 +104,35 @@
 	}
 
 	.version {
-		font-size: 12px;
+		font-size: .75rem;
 		color: var(--text-dim);
 		letter-spacing: 0.05em;
 	}
 
 	.subtitle {
-		font-size: 13px;
+		font-size: 1rem;
+		font-weight: 500;
 		color: var(--text-dim);
-		margin: 4px 0 0 0;
-		letter-spacing: 0.02em;
+		margin: 0;
 	}
 
 	.legend {
 		display: flex;
-		gap: 10px;
-		margin-top: 20px;
+		gap: .5rem;
+		margin-top: 1rem;
 		flex-wrap: wrap;
 	}
 
 	nav {
 		display: flex;
-		gap: 2px;
-		margin-bottom: 24px;
+		gap: .25rem;
+		margin-bottom: 1.5rem;
 		flex-wrap: wrap;
 	}
 
 	.nav-btn {
-		padding: 6px 14px;
-		font-size: 12px;
+		padding: .5rem 1rem;
+		font-size: .75rem;
 		font-family: 'Lilex', monospace;
 		background: transparent;
 		color: var(--text-dim);
@@ -158,14 +157,14 @@
 
 	main {
 		border-top: 1px solid var(--border);
-		padding-top: 24px;
+		padding-top: 1.5rem;
 	}
 
 	footer {
-		margin-top: 40px;
-		padding-top: 16px;
+		margin-top: 3rem;
+		padding-top: 1rem;
 		border-top: 1px solid var(--border);
-		font-size: 11px;
+		font-size: .75rem;
 		color: var(--text-dim);
 		display: flex;
 		justify-content: space-between;

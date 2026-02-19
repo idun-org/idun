@@ -31,29 +31,29 @@
 	.flows {
 		display: flex;
 		flex-direction: column;
-		gap: 24px;
+		gap: 1.5rem;
 	}
 
 	.flow-title {
-		font-size: 12px;
+		font-size: .875rem;
 		font-weight: 600;
 		text-transform: uppercase;
 		letter-spacing: 0.1em;
 		color: var(--idun);
-		margin-bottom: 10px;
+		margin-bottom: .5rem;
 	}
 
 	.steps {
 		display: flex;
 		flex-direction: column;
-		gap: 2px;
+		gap: .25rem;
 	}
 
 	.step {
 		display: grid;
 		grid-template-columns: 80px 1fr;
-		gap: 12px;
-		padding: 8px 12px;
+		gap: .5rem;
+		padding: .5rem 1rem;
 		border-radius: 4px;
 	}
 
@@ -62,13 +62,13 @@
 	}
 
 	.step-actor {
-		font-size: 11px;
+		font-size: .875rem;
 		font-weight: 600;
 		font-family: 'Lilex', monospace;
 	}
 
 	.step-action {
-		font-size: 12px;
+		font-size: .875rem;
 		color: var(--text-muted);
 		line-height: 1.5;
 	}
@@ -76,7 +76,7 @@
 	@media (max-width: 540px) {
 		.step {
 			grid-template-columns: 1fr;
-			gap: 2px;
+			gap: .25rem;
 		}
 	}
 </style>

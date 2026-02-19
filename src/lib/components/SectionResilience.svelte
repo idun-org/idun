@@ -25,39 +25,39 @@
 
 <style>
 	.intro {
-		font-size: 13px;
+		font-size: 1rem;
 		line-height: 1.7;
 		color: var(--text-muted);
 		max-width: 640px;
-		margin-bottom: 16px;
+		margin-bottom: 1rem;
 	}
 
 	.resilience {
 		display: flex;
 		flex-direction: column;
-		gap: 16px;
+		gap: 1rem;
 	}
 
 	.scenario {
-		padding: 14px 16px;
+		padding: 1rem;
 		background: var(--surface);
 		border-radius: 6px;
 		border: 1px solid var(--border);
 	}
 
 	.scenario-title {
-		font-size: 13px;
+		font-size: .875rem;
 		font-weight: 600;
 		color: var(--text);
-		margin-bottom: 10px;
+		margin-bottom: .5rem;
 	}
 
 	.outcome {
-		margin-bottom: 6px;
+		margin-bottom: .5rem;
 	}
 
 	.outcome-label {
-		font-size: 10px;
+		font-size: .875rem;
 		font-weight: 600;
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
@@ -72,7 +72,7 @@
 	}
 
 	.outcome-text {
-		font-size: 12px;
+		font-size: .875rem;
 		color: var(--text-muted);
 		line-height: 1.5;
 	}

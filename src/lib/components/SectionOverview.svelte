@@ -29,17 +29,17 @@
 
 <style>
 	.intro {
-		font-size: 14px;
+		font-size: 1rem;
 		line-height: 1.7;
 		color: var(--text-muted);
 		max-width: 640px;
-		margin-bottom: 20px;
+		margin-bottom: 1rem;
 	}
 
 	.columns {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: 12px;
+		gap: .5rem;
 	}
 
 	@media (max-width: 540px) {
@@ -49,18 +49,18 @@
 	}
 
 	.col {
-		padding: 16px;
+		padding: 1rem;
 		background: var(--surface);
 		border-radius: 6px;
 		border: 1px solid var(--border);
 	}
 
 	.col-label {
-		font-size: 11px;
+		font-size: .875rem;
 		font-weight: 600;
 		text-transform: uppercase;
 		letter-spacing: 0.1em;
-		margin-bottom: 10px;
+		margin-bottom: .5rem;
 	}
 
 	.col-label.is {
@@ -72,8 +72,8 @@
 	}
 
 	.col-item {
-		font-size: 13px;
+		font-size: .875rem;
 		color: var(--text-muted);
-		padding: 4px 0;
+		padding: .25rem 0;
 	}
 </style>
