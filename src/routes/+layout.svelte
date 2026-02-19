@@ -4,7 +4,7 @@
 	import { sections } from '$lib/data';
 	import LayerTag from '$lib/components/LayerTag.svelte';
 
-	let { children } = $props();
+	let { children } = $props()
 </script>
 
 <svelte:head>
@@ -55,6 +55,44 @@
 		<main>
 			{@render children()}
 		</main>
+
+		<section class="newsletter">
+			<p class="emailoctopus-success-message"></p>
+			<p class="emailoctopus-error-message"></p>
+			<form
+				method="post"
+				action="https://emailoctopus.com/lists/c8fa6cdc-0d6b-11f1-abc9-07697c2a729d/members/embedded/1.3/add"
+				data-message-success="You're subscribed!"
+				data-message-missing-email-address="Your email address is required."
+				data-message-invalid-email-address="Your email address looks incorrect, please try again."
+				data-message-bot-submission-error="This doesn't look like a human submission."
+				data-message-invalid-parameters-error="This form has missing or invalid fields."
+				data-message-unknown-error="Sorry, an unknown error occurred. Please try again later."
+				class="emailoctopus-form"
+				data-sveltekit-reload
+			>
+				<label for="field_0">Stay updated on Idun protocol development</label>
+				<div class="emailoctopus-form-row">
+					<input
+						id="field_0"
+						name="field_0"
+						type="email"
+						placeholder="your@email.com"
+						required
+					/>
+					<div aria-hidden="true" class="emailoctopus-form-row-hp" style="display: none;">
+						<input
+							type="text"
+							name="hpc8fa6cdc-0d6b-11f1-abc9-07697c2a729d"
+							tabindex="-1"
+							autocomplete="nope"
+						/>
+					</div>
+					<input type="hidden" name="successRedirectUrl" value="" />
+					<button type="submit">Subscribe</button>
+				</div>
+			</form>
+		</section>
 
 		<footer>
 			<span>
@@ -159,6 +197,88 @@
 	main {
 		border-top: 1px solid var(--border);
 		padding-top: 24px;
+	}
+
+	.newsletter {
+		margin-top: 40px;
+		padding-top: 24px;
+		border-top: 1px solid var(--border);
+	}
+
+	.newsletter label {
+		display: block;
+		font-size: 11px;
+		color: var(--text-dim);
+		margin-bottom: 10px;
+		letter-spacing: 0.03em;
+	}
+
+	.emailoctopus-form {
+		display: contents;
+	}
+
+	.emailoctopus-form-row {
+		display: flex;
+		gap: 8px;
+		align-items: center;
+	}
+
+	.emailoctopus-form-row input[type="email"] {
+		background: var(--surface);
+		border: 1px solid var(--border);
+		color: var(--text);
+		font-family: 'Lilex', monospace;
+		font-size: 12px;
+		padding: 6px 10px;
+		border-radius: 4px;
+		width: 220px;
+		outline: none;
+		transition: border-color 0.15s ease;
+	}
+
+	.emailoctopus-form-row input[type="email"]::placeholder {
+		color: var(--text-dim);
+	}
+
+	.emailoctopus-form-row input[type="email"]:focus {
+		border-color: var(--border-active);
+	}
+
+	.emailoctopus-form-row button {
+		background: var(--surface-hover);
+		border: 1px solid var(--border);
+		color: var(--text);
+		font-family: 'Lilex', monospace;
+		font-size: 12px;
+		padding: 6px 14px;
+		border-radius: 4px;
+		cursor: pointer;
+		transition: background 0.15s ease;
+		letter-spacing: 0.02em;
+	}
+
+	.emailoctopus-form-row button:hover {
+		background: var(--border);
+	}
+
+	.emailoctopus-success-message:not(:empty),
+	.emailoctopus-error-message:not(:empty) {
+		font-size: 11px;
+		margin-bottom: 10px;
+		padding: 6px 10px;
+		border-radius: 4px;
+	}
+
+	.emailoctopus-success-message:not(:empty) {
+		background: color-mix(in srgb, #5EAA8D 15%, transparent);
+		color: #7CC4A8;
+		border: 1px solid color-mix(in srgb, #5EAA8D 30%, transparent);
+	}
+
+	.emailoctopus-error-message:not(:empty) {
+		background: color-mix(in srgb, #C87070 15%, transparent);
+		color: #DA8A8A;
+		border: 1px solid color-mix(in srgb, #C87070 30%, transparent);
 	}
 
 	footer {
