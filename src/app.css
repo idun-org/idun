@@ -10,34 +10,54 @@
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 	line-height: 1.65;
-	background: Canvas;
-	color: CanvasText;
+	background: var(--bg);
+	color: var(--text);
+	--bg: #fff;
+	--text: #0C1534;
+	--selection-text: #D8514B;
+	--selection-bg: #FCFAEF;
 
-	/* Keep existing documentation routes readable in the browser's color scheme. */
-	--bg: Canvas;
-	--surface: Canvas;
-	--surface-hover: Canvas;
-	--border: CanvasText;
-	--border-active: CanvasText;
-	--text: CanvasText;
-	--text-muted: CanvasText;
-	--text-dim: CanvasText;
-	--accent: LinkText;
-	--accent-light: LinkText;
-	--eudi: CanvasText;
-	--eudi-light: CanvasText;
-	--activitypub: CanvasText;
-	--activitypub-light: CanvasText;
-	--idun: CanvasText;
-	--idun-light: CanvasText;
-	--atproto: CanvasText;
-	--atproto-light: CanvasText;
-	--did: CanvasText;
-	--did-light: CanvasText;
-	--app: CanvasText;
-	--app-light: CanvasText;
-	--identity: CanvasText;
-	--identity-light: CanvasText;
+	/* Keep existing documentation routes aligned with the site palette. */
+	--surface: var(--bg);
+	--surface-hover: var(--bg);
+	--border: var(--text);
+	--border-active: var(--text);
+	--text-muted: var(--text);
+	--text-dim: var(--text);
+	--accent: var(--text);
+	--accent-light: var(--text);
+	--eudi: var(--text);
+	--eudi-light: var(--text);
+	--activitypub: var(--text);
+	--activitypub-light: var(--text);
+	--idun: var(--text);
+	--idun-light: var(--text);
+	--atproto: var(--text);
+	--atproto-light: var(--text);
+	--did: var(--text);
+	--did-light: var(--text);
+	--app: var(--text);
+	--app-light: var(--text);
+	--identity: var(--text);
+	--identity-light: var(--text);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #0C1534;
+		--text: #fff;
+		--selection-text: #FCFAEF;
+		--selection-bg: #D8514B;
+	}
+}
+
+::selection {
+	color: var(--selection-text);
+	background: var(--selection-bg);
+}
+
+a {
+	color: inherit;
 }
 
 *,

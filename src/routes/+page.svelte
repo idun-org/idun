@@ -81,7 +81,7 @@
 	}
 
 	article p {
-		color: CanvasText;
+		color: var(--text);
 	}
 
 	@media (max-width: 42rem) {

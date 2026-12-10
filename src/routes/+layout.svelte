@@ -43,7 +43,7 @@
 			name="field_0"
 			type="email"
 			autocomplete="email"
-			placeholder="your@email.com"
+			placeholder="your@email.org"
 			aria-label="Email address"
 			required
 		/>
@@ -96,6 +96,8 @@
 		min-inline-size: 0;
 		padding: 0.625rem 0.75rem;
 		font: inherit;
+		color: var(--text);
+		background: var(--bg);
 		border: 1px solid var(--border);
 		border-radius: 0;
 	}
@@ -104,12 +106,18 @@
 		inline-size: 100%;
 	}
 
+	input::placeholder {
+		color: inherit;
+		opacity: 0.65;
+	}
+
 	button {
 		cursor: pointer;
 	}
 
 	button:disabled {
 		cursor: wait;
+		opacity: 0.6;
 	}
 
 	section p {
