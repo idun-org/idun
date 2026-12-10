@@ -54,15 +54,12 @@
 	section {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
+		grid-auto-rows: 1fr;
 		gap: 1rem;
 	}
 
 	article {
 		border: 1px solid var(--border);
-	}
-
-	article:last-child {
-		grid-column: 1 / -1;
 	}
 
 	article a {
