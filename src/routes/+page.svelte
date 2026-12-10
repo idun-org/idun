@@ -18,13 +18,13 @@
 	<article>
 		<a href="https://github.com/idun-org/eudi-verifier">
 			<h2>@idun-org/eudi-verifier</h2>
-			<p>Generic presentation requests, credential validation, issuer trust, holder binding, and replay protection</p>
+			<p>Generic presentation requests, credential validation, issuer trust, holder binding and replay protection</p>
 		</a>
 	</article>
 	<article>
 		<a href="https://github.com/idun-org/altid">
 			<h2>@idun-org/altid</h2>
-			<p>Danish credential definitions, AltID registration and certificate handling, wallet links, and login policy</p>
+			<p>Danish credential definitions, AltID registration, certificate handling, wallet links and login policy</p>
 		</a>
 	</article>
 </section>
