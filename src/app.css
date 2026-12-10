@@ -7,6 +7,8 @@
 :root {
 	color-scheme: light dark;
 	font-family: 'Lilex', 'SF Mono', 'Fira Code', Menlo, monospace;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
 	line-height: 1.65;
 	background: Canvas;
 	color: CanvasText;
