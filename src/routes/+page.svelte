@@ -1,12 +1,12 @@
 <svelte:head>
 	<title>Idun — Open-source tools for digital identity</title>
-	<meta name="description" content="Explore @idun-org/eudi-verifier and @idun-org/altid. Open-source tools for digital identity, a project from Workshop Europa." />
+	<meta name="description" content="Explore @idun-org/eudi-verifier, @idun-org/altid and @idun-org/idun-pds. Open-source tools for digital identity, a project from Workshop Europa." />
 	<link rel="canonical" href="https://idun.org/" />
 	<meta property="og:url" content="https://idun.org/" />
 	<meta property="og:title" content="Idun — Open-source tools for digital identity" />
-	<meta property="og:description" content="EUDI verification and Danish AltID integration. A project from Workshop Europa." />
+	<meta property="og:description" content="EUDI verification, Danish AltID integration and AT Protocol PDS tooling. A project from Workshop Europa." />
 	<meta name="twitter:title" content="Idun — Open-source tools for digital identity" />
-	<meta name="twitter:description" content="EUDI verification and Danish AltID integration. A project from Workshop Europa." />
+	<meta name="twitter:description" content="EUDI verification, Danish AltID integration and AT Protocol PDS tooling. A project from Workshop Europa." />
 </svelte:head>
 
 <header>
@@ -25,6 +25,12 @@
 		<a href="https://github.com/idun-org/altid">
 			<h2>@idun-org/altid</h2>
 			<p>Danish credential definitions, AltID registration, certificate handling, wallet links and login policy</p>
+		</a>
+	</article>
+	<article>
+		<a href="https://github.com/idun-org/idun-pds">
+			<h2>@idun-org/idun-pds</h2>
+			<p>Deployment and operational tooling for independently hosted AT Protocol Personal Data Servers</p>
 		</a>
 	</article>
 </section>
@@ -53,6 +59,10 @@
 
 	article {
 		border: 1px solid var(--border);
+	}
+
+	article:last-child {
+		grid-column: 1 / -1;
 	}
 
 	article a {
