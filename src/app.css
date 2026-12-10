@@ -5,55 +5,46 @@
 @import '@fontsource/lilex/700.css';
 
 :root {
-	--bg: #552B3B;
-	--surface: #63354A;
-	--surface-hover: #724058;
-	--border: #8A5A6E;
-	--border-active: #B1AAD3;
-	--text: #B1AAD3;
-	--text-muted: #9590B0;
-	--text-dim: #7A7095;
-	--accent: #B1AAD3;
-	--accent-light: #C8C2E0;
-	--eudi: #5EAA8D;
-	--eudi-light: #7CC4A8;
-	--activitypub: #9B7EC7;
-	--activitypub-light: #B89ADA;
-	--idun: #D4A05A;
-	--idun-light: #E4B87A;
-	--atproto: #6BA0D4;
-	--atproto-light: #8BB8E4;
-	--did: #D4B87A;
-	--did-light: #E4CC9A;
-	--app: #C87070;
-	--app-light: #DA8A8A;
-	--identity: #7A9DBA;
-	--identity-light: #9AB8D0;
+	color-scheme: light dark;
+	font-family: 'Lilex', 'SF Mono', 'Fira Code', Menlo, monospace;
+	line-height: 1.65;
+	background: Canvas;
+	color: CanvasText;
+
+	/* Keep existing documentation routes readable in the browser's color scheme. */
+	--bg: Canvas;
+	--surface: Canvas;
+	--surface-hover: Canvas;
+	--border: ButtonBorder;
+	--border-active: CanvasText;
+	--text: CanvasText;
+	--text-muted: CanvasText;
+	--text-dim: CanvasText;
+	--accent: LinkText;
+	--accent-light: LinkText;
+	--eudi: CanvasText;
+	--eudi-light: CanvasText;
+	--activitypub: CanvasText;
+	--activitypub-light: CanvasText;
+	--idun: CanvasText;
+	--idun-light: CanvasText;
+	--atproto: CanvasText;
+	--atproto-light: CanvasText;
+	--did: CanvasText;
+	--did-light: CanvasText;
+	--app: CanvasText;
+	--app-light: CanvasText;
+	--identity: CanvasText;
+	--identity-light: CanvasText;
 }
 
 *,
 *::before,
 *::after {
-	margin: 0;
-	padding: 0;
 	box-sizing: border-box;
 }
 
-html {
-	background: var(--bg);
-	color: var(--text);
-	font-family: 'Lilex', 'SF Mono', 'Fira Code', Menlo, monospace;
-	font-size: 16px;
-	-webkit-font-smoothing: antialiased;
-	-moz-osx-font-smoothing: grayscale;
-}
-
 body {
-	min-height: 100vh;
-	background: var(--bg);
-}
-
-::selection {
-	background: var(--idun);
-	color: var(--bg);
+	margin: 0;
+	min-block-size: 100svh;
 }
