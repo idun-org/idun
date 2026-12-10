@@ -15,7 +15,7 @@
 	--bg: Canvas;
 	--surface: Canvas;
 	--surface-hover: Canvas;
-	--border: ButtonBorder;
+	--border: CanvasText;
 	--border-active: CanvasText;
 	--text: CanvasText;
 	--text-muted: CanvasText;

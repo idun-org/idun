@@ -52,7 +52,7 @@
 	}
 
 	article {
-		border: 1px solid ButtonBorder;
+		border: 1px solid var(--border);
 	}
 
 	article a {

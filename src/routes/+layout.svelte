@@ -77,7 +77,7 @@
 	section {
 		margin-block-start: 3rem;
 		padding-block-start: 2rem;
-		border-block-start: 1px solid ButtonBorder;
+		border-block-start: 1px solid var(--border);
 	}
 
 	form {
@@ -96,7 +96,7 @@
 		min-inline-size: 0;
 		padding: 0.625rem 0.75rem;
 		font: inherit;
-		border: 1px solid ButtonBorder;
+		border: 1px solid var(--border);
 		border-radius: 0;
 	}
 
