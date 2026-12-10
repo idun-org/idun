@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { layers } from '$lib/data';
+	import { layers } from '#lib/data.js'
 </script>
 
 <div class="stack">

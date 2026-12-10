@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { credentials } from '$lib/data';
+	import { credentials } from '#lib/data.js'
 </script>
 
 <div class="credentials">

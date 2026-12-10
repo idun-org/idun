@@ -1,5 +1,5 @@
 <script lang="ts">
-	import SectionOpenQuestions from '$lib/components/SectionOpenQuestions.svelte';
+	import SectionOpenQuestions from '#lib/components/SectionOpenQuestions.svelte'
 </script>
 
 <svelte:head>

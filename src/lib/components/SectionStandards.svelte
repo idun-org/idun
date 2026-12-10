@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { standards } from '$lib/data';
+	import { standards } from '#lib/data.js'
 	import LayerTag from './LayerTag.svelte';
 </script>
 

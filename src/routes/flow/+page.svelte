@@ -1,5 +1,5 @@
 <script lang="ts">
-	import SectionFlows from '$lib/components/SectionFlows.svelte';
+	import SectionFlows from '#lib/components/SectionFlows.svelte'
 </script>
 
 <svelte:head>

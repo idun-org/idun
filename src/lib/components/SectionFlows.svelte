@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { flows } from '$lib/data';
+	import { flows } from '#lib/data.js'
 
 	function actorColor(actor: string): string {
 		if (actor === 'User') return 'var(--text)';

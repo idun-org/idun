@@ -1,5 +1,5 @@
 <script lang="ts">
-	import SectionStandards from '$lib/components/SectionStandards.svelte';
+	import SectionStandards from '#lib/components/SectionStandards.svelte'
 </script>
 
 <svelte:head>

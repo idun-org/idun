@@ -1,5 +1,5 @@
 <script lang="ts">
-	import SectionResilience from '$lib/components/SectionResilience.svelte';
+	import SectionResilience from '#lib/components/SectionResilience.svelte'
 </script>
 
 <svelte:head>

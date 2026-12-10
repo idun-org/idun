@@ -1,5 +1,5 @@
 <script lang="ts">
-	import SectionStack from '$lib/components/SectionStack.svelte';
+	import SectionStack from '#lib/components/SectionStack.svelte'
 </script>
 
 <svelte:head>

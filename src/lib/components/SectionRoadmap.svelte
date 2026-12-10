@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { roadmap } from '$lib/data';
+	import { roadmap } from '#lib/data.js'
 </script>
 
 <div class="roadmap">

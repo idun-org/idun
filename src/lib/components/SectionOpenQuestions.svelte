@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { openQuestions } from '$lib/data';
+	import { openQuestions } from '#lib/data.js'
 </script>
 
 <div class="questions">

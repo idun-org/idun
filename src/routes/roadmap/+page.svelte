@@ -1,5 +1,5 @@
 <script lang="ts">
-	import SectionRoadmap from '$lib/components/SectionRoadmap.svelte';
+	import SectionRoadmap from '#lib/components/SectionRoadmap.svelte'
 </script>
 
 <svelte:head>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { resilience } from '$lib/data';
+	import { resilience } from '#lib/data.js'
 </script>
 
 <div class="resilience">

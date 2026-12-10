@@ -1,5 +1,5 @@
 <script lang="ts">
-	import SectionCredentials from '$lib/components/SectionCredentials.svelte';
+	import SectionCredentials from '#lib/components/SectionCredentials.svelte'
 </script>
 
 <svelte:head>
