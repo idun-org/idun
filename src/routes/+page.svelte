@@ -1,6 +1,6 @@
 <svelte:head>
 	<title>Idun — Open-source tools for digital identity</title>
-	<meta name="description" content="Explore @idun/eudi-verifier and @idun/altid. Open-source tools for digital identity, a project from Workshop Europa." />
+	<meta name="description" content="Explore @idun-org/eudi-verifier and @idun-org/altid. Open-source tools for digital identity, a project from Workshop Europa." />
 	<link rel="canonical" href="https://idun.org/" />
 	<meta property="og:url" content="https://idun.org/" />
 	<meta property="og:title" content="Idun — Open-source tools for digital identity" />
@@ -17,13 +17,13 @@
 <section aria-label="Repositories">
 	<article>
 		<a href="https://github.com/idun-org/eudi-verifier">
-			<h2>@idun/eudi-verifier</h2>
+			<h2>@idun-org/eudi-verifier</h2>
 			<p>Generic presentation requests, credential validation, issuer trust, holder binding, and replay protection</p>
 		</a>
 	</article>
 	<article>
 		<a href="https://github.com/idun-org/altid">
-			<h2>@idun/altid</h2>
+			<h2>@idun-org/altid</h2>
 			<p>Danish credential definitions, AltID registration and certificate handling, wallet links, and login policy</p>
 		</a>
 	</article>
