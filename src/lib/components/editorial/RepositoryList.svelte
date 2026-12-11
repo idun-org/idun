@@ -19,6 +19,7 @@
 </section>
 
 <style>
+  section { display: grid; grid-auto-rows: 1fr; }
   header span, dl { font-family: var(--interface-font); }
   article { padding-block: 1.75rem; border-block-start: 1px solid var(--border); }
   header { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; flex-wrap: wrap; }
