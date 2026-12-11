@@ -1,0 +1,9 @@
+import { error, redirect } from '@sveltejs/kit'
+import { idunRp } from '#lib/server/idun-rp.js'
+import type { RequestHandler } from './$types'
+export const GET: RequestHandler = async ({ request, cookies, url, setHeaders }) => {
+  setHeaders({ 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' })
+  if (!idunRp) error(404, 'Not found')
+  try { await idunRp.complete(url, cookies) } catch { redirect(303, '/idun-test?error=1') }
+  redirect(303, '/idun-test')
+}

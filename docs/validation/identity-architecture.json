@@ -1,0 +1,36 @@
+{
+  "generatedAt": "2026-12-10T22:39:35.596528+00:00",
+  "scope": "identity architecture and native-provider privacy foundation",
+  "environment": "isolated local PostgreSQL integration database",
+  "checks": {
+    "integrationTests": {
+      "passed": 29,
+      "failed": 0,
+      "files": 5
+    },
+    "svelteCheck": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "productionBuild": "passed",
+    "frozenLockfileInstall": "passed",
+    "personaMigration": "applied to isolated integration database only",
+    "imageBuildScriptSyntax": "passed"
+  },
+  "provider": {
+    "betterAuth": "1.7.30",
+    "oauthProvider": "1.7.30",
+    "nativePairwiseSubjects": true,
+    "persistedPrivacyPatch": true,
+    "opaqueAccessTokens": true
+  },
+  "pairwiseEvidence": "pairwise-staging.json",
+  "notImplemented": [
+    "browser persona selection and owner-authorised broker",
+    "signed private/public association issuance and revocation",
+    "Idun self-service PDS provisioning and migration integration"
+  ],
+  "genuineWalletExchangeCompleted": false,
+  "deployed": false,
+  "liveInlaggBankIdChanged": false
+}

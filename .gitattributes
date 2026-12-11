@@ -1,0 +1,2 @@
+# Patch context preserves upstream indentation.
+patches/*.patch -whitespace

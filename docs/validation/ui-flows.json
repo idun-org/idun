@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-10",
+  "scope": "Local Idun UI flow refinement; synthetic accounts and fixtures only",
+  "dependencies": {
+    "betterAuth": "1.7.30",
+    "oauthProvider": "1.7.30"
+  },
+  "automated": {
+    "integrationTests": 26,
+    "failed": 0,
+    "typeCheck": "0 errors, 0 warnings",
+    "productionBuild": "passed",
+    "httpChecksAgainstBuiltBunServer": [
+      "Saved English preference overrides Danish browser language",
+      "Saved Danish preference is retained",
+      "Invalid signed application request has a recovery screen and no trusted application label",
+      "Verification redirects signed-out users to sign-in",
+      "A client-supplied success flag cannot render verified identity",
+      "All five unfinished verification states render without conferring verification",
+      "Authenticated cancellation persists; wrong origins and signed-out status reads are rejected",
+      "Invalid consent requests render a localized recovery page",
+      "Sensitive screens retain no-store and no-referrer headers",
+      "Account native-form policy preserves same-origin referrers while authentication remains no-referrer"
+    ]
+  },
+  "browser": {
+    "browser": "Safari",
+    "viewportWidthsCssPixels": [
+      320,
+      390,
+      1024
+    ],
+    "interactionsVerified": [
+      "Password sign-in",
+      "Email-link delivery to local SMTP sink and browser sign-in",
+      "Password-recovery email delivery to local SMTP sink",
+      "Verification cancellation",
+      "Native connected-application disconnection and feedback",
+      "Automatic signed-request continuation after authentication"
+    ],
+    "syntheticStatesReviewed": [
+      "pending",
+      "received",
+      "expired",
+      "cancelled",
+      "failed",
+      "verified"
+    ],
+    "renderedScreensReviewed": [
+      "Sign in",
+      "Create account",
+      "Verify identity",
+      "Application consent",
+      "Account overview",
+      "Password recovery"
+    ],
+    "disconnectFollowup": "Previously valid opaque access token rejected by UserInfo with HTTP 401"
+  },
+  "security": {
+    "signedQueryPreserved": true,
+    "exactRegisteredCallbacks": true,
+    "verificationReceiptIsNotSuccess": true,
+    "clientSuccessFlagIsNotProof": true,
+    "cancelSignInReturnsAccessDeniedWithoutCode": true,
+    "strictOriginValidationRetained": true,
+    "accountReferrerPolicy": "same-origin",
+    "authenticationAndVerificationReferrerPolicy": "no-referrer"
+  },
+  "limits": {
+    "genuineAltIdWalletExchangeCompleted": false,
+    "desktopPidQrImplemented": false,
+    "physicalPhoneWalletAcceptanceCompleted": false,
+    "fullAccessibilityAuditCompleted": false,
+    "productionDeploymentPerformed": false,
+    "liveInlaggBankIdChanged": false
+  },
+  "nextAcceptance": [
+    "DIGST clarification and security design for a remote PID QR exception",
+    "Genuine configured test-wallet handoff/return on iOS and Android",
+    "Wallet cancellation and private/in-app browser recovery",
+    "Official AltID asset acceptance and full accessibility/cross-browser review"
+  ]
+}

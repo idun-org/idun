@@ -1,34 +1,73 @@
 {
-	"name": "idun-site",
-	"private": true,
-	"version": "0.0.1",
-	"type": "module",
-	"packageManager": "bun@1.4.3",
-	"engines": {
-		"bun": ">=1.4.0"
-	},
-	"imports": {
-		"#lib/*": "./src/lib/*"
-	},
-	"scripts": {
-		"dev": "vite dev",
-		"build": "vite build",
-		"preview": "vite preview",
-		"start": "bun ./build",
-		"prepare": "svelte-kit sync || echo ''",
-		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-		"check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch"
-	},
-	"devDependencies": {
-		"@sveltejs/adapter-bun": "^1.0.3",
-		"@sveltejs/kit": "^3.5.2",
-		"@sveltejs/vite-plugin-svelte": "^7.3.3",
-		"svelte": "^5.60.2",
-		"svelte-check": "^4.7.9",
-		"typescript": "^6.0.3",
-		"vite": "^8.4.2"
-	},
-	"dependencies": {
-		"@fontsource/lilex": "^5.2.1"
-	}
+  "name": "idun-site",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "packageManager": "bun@1.4.3",
+  "engines": {
+    "bun": ">=1.4.0"
+  },
+  "imports": {
+    "#lib/*": "./src/lib/*"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "build": "bun run build:libraries && vite build",
+    "preview": "vite preview",
+    "start": "bun ./build",
+    "prepare": "svelte-kit sync || echo ''",
+    "check": "bun run build:libraries && svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+    "check:watch": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --watch",
+    "test": "bun test test && bun run scripts/test-atproto-worker.ts",
+    "test:pds:container": "bun run test/pds-container.ts",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "clients:register": "bun run scripts/register-clients.ts",
+    "admin:grant": "bun scripts/grant-admin.ts",
+    "config:password": "bash scripts/create-password-file.sh",
+    "config:atproto": "bun scripts/create-atproto-key.ts",
+    "verification:cleanup": "bun run scripts/cleanup.ts",
+    "build:image": "bash scripts/build-image.sh",
+    "build:libraries": "bun run --cwd packages/eudi-verifier build && bun run --cwd packages/altid build && bun run --cwd packages/relying-party build"
+  },
+  "devDependencies": {
+    "@sveltejs/adapter-bun": "^1.0.3",
+    "@sveltejs/kit": "^3.5.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@types/bun": "^1.4.5",
+    "@types/nodemailer": "^8.0.2",
+    "drizzle-kit": "^0.31.11",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2"
+  },
+  "dependencies": {
+    "@atproto-labs/fetch-node": "0.6.0",
+    "@atproto-labs/handle-resolver-node": "0.2.21",
+    "@atproto/jwk-jose": "0.2.5",
+    "@atproto/oauth-client-node": "0.5.25",
+    "@better-auth/oauth-provider": "1.7.30",
+    "@fontsource-variable/lilex": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/public-sans": "^5.3.1",
+    "@fontsource/inter": "^5.3.1",
+    "@fontsource/lilex": "^5.2.1",
+    "@idun/altid": "workspace:*",
+    "@idun/eudi-verifier": "workspace:*",
+    "@idun/relying-party": "workspace:*",
+    "better-auth": "1.7.30",
+    "drizzle-orm": "^0.45.4",
+    "jose": "^6.0.0",
+    "marked": "^18.4.1",
+    "nodemailer": "^10.6.6",
+    "openid-client": "^6",
+    "postgres": "^4.3.0"
+  },
+  "patchedDependencies": {
+    "@better-auth/oauth-provider@1.7.30": "patches/@better-auth%2Foauth-provider@1.7.30.patch"
+  },
+  "workspaces": [
+    "packages/*"
+  ]
 }

@@ -1,13 +1,10 @@
-// See https://svelte.dev/docs/kit/types#app.d.ts
-// for information about these interfaces
+import type { IdunAuth } from './lib/server/auth-core'
 declare global {
-	namespace App {
-		// interface Error {}
-		// interface Locals {}
-		// interface PageData {}
-		// interface PageState {}
-		// interface Platform {}
-	}
+  namespace App {
+    interface Locals {
+      user: IdunAuth['$Infer']['Session']['user'] | null
+      session: IdunAuth['$Infer']['Session']['session'] | null
+    }
+  }
 }
-
-export {};
+export {}

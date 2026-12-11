@@ -35,26 +35,26 @@
 	}
 
 	.flow-title {
-		font-size: .875rem;
+		font-size: 0.875rem;
 		font-weight: 600;
 		text-transform: uppercase;
 		letter-spacing: 0.1em;
 		color: var(--idun);
-		margin-bottom: .5rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.steps {
 		display: flex;
 		flex-direction: column;
-		gap: .25rem;
+		gap: 0.25rem;
 	}
 
 	.step {
 		display: grid;
-		grid-template-columns: 80px 1fr;
-		gap: .5rem;
-		padding: .5rem 1rem;
-		border-radius: 4px;
+		grid-template-columns: 5rem 1fr;
+		gap: 0.5rem;
+		padding: 0.5rem 1rem;
+		border-radius: 0.25rem;
 	}
 
 	.step.alt {
@@ -62,21 +62,21 @@
 	}
 
 	.step-actor {
-		font-size: .875rem;
+		font-size: 0.875rem;
 		font-weight: 600;
 		font-family: 'Lilex', monospace;
 	}
 
 	.step-action {
-		font-size: .875rem;
+		font-size: 0.875rem;
 		color: var(--text-muted);
 		line-height: 1.5;
 	}
 
-	@media (max-width: 540px) {
+	@media (max-width: 34rem) {
 		.step {
 			grid-template-columns: 1fr;
-			gap: .25rem;
+			gap: 0.25rem;
 		}
 	}
 </style>

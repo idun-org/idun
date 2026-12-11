@@ -1,3 +1,8 @@
+@import '@fontsource-variable/lilex';
+@import '@fontsource-variable/public-sans';
+@import '@fontsource-variable/public-sans/wght-italic.css';
+@import '@fontsource-variable/newsreader/standard.css';
+@import '@fontsource-variable/newsreader/standard-italic.css';
 @import '@fontsource/lilex/300.css';
 @import '@fontsource/lilex/400.css';
 @import '@fontsource/lilex/500.css';
@@ -70,3 +75,25 @@ body {
 	margin: 0;
 	min-block-size: 100svh;
 }
+
+:root { --body-font: 'Public Sans Variable', sans-serif; --editorial-font: 'Newsreader Variable', Georgia, serif; --interface-font: 'Lilex Variable', 'Lilex', monospace; }
+:root:has(main[data-public]) { --bg: #fff; --text: #0c1534; --border: #c3c4c7; --text-muted: #434b63; color-scheme: light; font-family: var(--body-font); font-variant-ligatures: none; }
+:root:has(main[data-public]) .masthead { --border: #0c1534; }
+:focus-visible { outline: 0.125rem solid var(--text); outline-offset: 0.25rem; }
+main:focus { outline: none; }
+a { text-underline-offset: 0.2em; }
+main[data-public] { font-optical-sizing: auto; }
+main[data-public] :where(h1, h2, h3, h4, h5, h6, small, figcaption, caption, code, pre, thead th) { font-family: var(--interface-font); }
+main[data-public] :where(p:has(> small), .feedback, .range-labels, .emailoctopus-success-message, .emailoctopus-error-message) { font-family: var(--interface-font); }
+main[data-public] :where(h1, h2, h3, p, a, dd, dt, li) { overflow-wrap: break-word; }
+main[data-public] :where(h2, h3, section[id]) { scroll-margin-block-start: 2rem; }
+.prose > p, .prose > ul, .prose > ol, .prose > blockquote { font-family: var(--editorial-font); font-size: 1.25rem; line-height: 1.6; margin-block: 0 1.25em; font-optical-sizing: auto; }
+.prose > h2 { font-size: clamp(1.5rem, 2.1vw, 1.75rem); line-height: 1.35; font-weight: 400; letter-spacing: -0.02em; margin-block: 3rem 1.25rem; text-wrap: balance; }
+.prose > h2:first-child { margin-block-start: 0; }
+.prose > blockquote { margin-inline: 0; padding-block: 1.5rem; border-block: 1px solid var(--border); font-style: italic; }
+.prose > ul, .prose > ol { padding-inline-start: 1.5rem; }
+.prose li + li { margin-block-start: 0.75rem; }
+.prose strong { font-weight: 600; }
+.prose code { font-family: var(--interface-font); font-size: 0.85em; }
+main[data-legacy] { --text-dim: var(--text-muted); }
+@media (prefers-reduced-motion: no-preference) { a, button { transition: color 140ms ease-out, background-color 140ms ease-out; } }

@@ -48,4 +48,36 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url>
+    <loc>https://idun.org/project</loc>
+  </url>
+  <url>
+    <loc>https://idun.org/principles</loc>
+  </url>
+  <url>
+    <loc>https://idun.org/individuals</loc>
+  </url>
+  <url>
+    <loc>https://idun.org/organisations</loc>
+  </url>
+  <url>
+    <loc>https://idun.org/technology</loc>
+  </url>
+  <url>
+    <loc>https://idun.org/privacy</loc>
+  </url>
+  <url>
+    <loc>https://idun.org/governance</loc>
+  </url>
+  <url>
+    <loc>https://idun.org/supporters</loc>
+  </url>
+  <url>
+    <loc>https://idun.org/faq</loc>
+  </url>
+  <url>
+    <loc>https://idun.org/contact</loc>
+  </url>
+  <url><loc>https://idun.org/docs</loc></url>
+  <url><loc>https://idun.org/docs/badge</loc></url>
 </urlset>

@@ -1,0 +1,113 @@
+{
+  "recordedAt": "2026-12-11T11:30:50.964730+00:00",
+  "scope": "private persona and AT identity inventory, invite-based PDS provisioning, and integrated OAuth control proof",
+  "environment": "isolated local PostgreSQL, synthetic loopback services and network-isolated upstream PDS container",
+  "checks": {
+    "bunIntegrationTests": {
+      "passed": 58,
+      "failed": 0,
+      "files": 9,
+      "assertions": 817
+    },
+    "nodeOAuthSdkTests": {
+      "passed": 8,
+      "failed": 0
+    },
+    "svelteCheck": {
+      "errors": 0,
+      "warnings": 0
+    },
+    "productionBuild": "passed",
+    "frozenLockfileInstall": "passed",
+    "gitDiffWhitespace": "passed",
+    "databaseMigrations": "0003, 0004 and 0005 applied to isolated integration database only"
+  },
+  "releaseImage": {
+    "tag": "idun:pds-20261211-2",
+    "id": "sha256:91f224f40b6298c04c410147b7b9c53f83802244717f8518f0db61fe1403ac85",
+    "platform": "linux/amd64",
+    "sourceOnlyBuild": "passed",
+    "containerSmoke": {
+      "passed": true,
+      "uid": 1000,
+      "node": "v24.22.0",
+      "openssl": "3.5.10",
+      "isolatedPostgresHealth": 200,
+      "signIn": 200,
+      "oauthMetadataAndPublicJwks": "200 through actual Node worker, private key absent",
+      "anonymousInventory": "303 to sign-in",
+      "livePdsRequests": 0,
+      "temporaryContainerAndKeysRemoved": true
+    },
+    "deployment": "Git release being prepared; runtime configuration remains unverified behind Risved authentication",
+    "selfContainedBunWorkspaces": true
+  },
+  "pdsContractEvidence": [
+    "two personas with distinct DID inventory entries",
+    "owner, persona and live-session authorization",
+    "minimal outbound fields and no stored PDS credentials",
+    "atomic one-use session-bound operation and concurrent replay rejection",
+    "private regrouping and removal without PDS account deletion",
+    "foreign DID ownership cannot silently transfer",
+    "lost responses and post-creation failures remain uncertain",
+    "fresh control proof reconciles uncertain creation"
+  ],
+  "actualUpstreamContainer": {
+    "passed": true,
+    "image": "ghcr.io/bluesky-social/pds@sha256:56a265473c54e76aa69902f73a6ec6eb44d90b49a40526a725bcf69ec3e22f93",
+    "imageVersion": "0.4.600",
+    "pdsVersion": "0.6.0",
+    "sourceClientTested": true,
+    "newAccounts": 2,
+    "distinctDidsAndRepositorySigningKeys": true,
+    "repositoriesReadable": true,
+    "temporarySessionsRevoked": true,
+    "network": "none",
+    "storage": "RAM-only temporary PDS data",
+    "plc": "local document and delivery fixture",
+    "publicIdentityWrites": false
+  },
+  "ui": {
+    "browser": "native Safari",
+    "viewportWidthsCssPixels": [
+      320,
+      390,
+      1024
+    ],
+    "observed": [
+      "populated private inventory and responsive long identifiers",
+      "native persona creation and private regrouping",
+      "English and Danish copy",
+      "mobile persona-specific validation",
+      "disabled-OAuth recovery guidance and duplicate-creation warning"
+    ],
+    "builtServerHttp": [
+      "synthetic hosted creation returns 303 and stores two distinct DIDs",
+      "password mismatch returns HTML 400 with creation details open and safe handle retained",
+      "password, invitation and recovery email are absent from returned HTML"
+    ],
+    "finishReview": "partial: copy fixes visually confirmed; reopened password-mismatch form has source and HTTP evidence but no final screenshot",
+    "fullAccessibilityAudit": false
+  },
+  "livePds": {
+    "publicMetadataReadOnly": true,
+    "origin": "https://pds.idun.org",
+    "invitationRequired": true,
+    "accountsCreatedOrChanged": false
+  },
+  "remainingAcceptance": [
+    "visual capture of reopened password-mismatch form",
+    "live browser OAuth acceptance with configured client keys",
+    "live per-identity federation, migration, export and recovery acceptance",
+    "production configuration and Idun deployment"
+  ],
+  "separateUnimplementedWork": [
+    "transaction-bound owner-to-persona OIDC authorization broker",
+    "signed private and public identity association issuance and revocation",
+    "self-service migration wizard"
+  ],
+  "provisioningEnabledByDefault": false,
+  "deployed": false,
+  "genuineWalletExchangeCompleted": false,
+  "liveInlaggBankIdChanged": false
+}

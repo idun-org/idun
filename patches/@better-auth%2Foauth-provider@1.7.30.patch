@@ -1,0 +1,51 @@
+diff --git a/node_modules/@better-auth/oauth-provider/.bun-tag-140996df792266d7 b/.bun-tag-140996df792266d7
+new file mode 100644
+index 0000000000000000000000000000000000000000..e69de29bb2d1d6434b8b29ae775ad8c2e48c5391
+diff --git a/dist/authorize-Bke2Pai_.mjs b/dist/authorize-Bke2Pai_.mjs
+index 8bfe09d76a0176b2fe0b2d48b016c769f69858bd..8bc63339e9f8ad21fdaabdf01838a664fd3d347a 100644
+--- a/dist/authorize-Bke2Pai_.mjs
++++ b/dist/authorize-Bke2Pai_.mjs
+@@ -1645,7 +1645,7 @@ async function createIdToken(ctx, opts, user, client, scopes, nonce, sessionId,
+ 	const emitSid = Boolean(client.enableEndSession || client.backchannelLogoutUri);
+ 	const payload = {
+ 		...ID_TOKEN_SCOPE_CLAIM_GUARDS,
+-		auth_time: authTimeSec,
++		auth_time: opts.omitAuthTime ? void 0 : authTimeSec,
+ 		acr: "0",
+ 		...customClaims,
+ 		at_hash: atHash,
+@@ -3489,9 +3489,9 @@ function oidcServerMetadata(ctx, opts) {
+ 	const metadata = {
+ 		...authMetadata,
+ 		claims_supported: getSupportedClaims(opts),
+-		claims_parameter_supported: true,
++		claims_parameter_supported: opts.advertisedMetadata?.claims_parameter_supported ?? true,
+ 		userinfo_endpoint: getAuthEndpointUrl(ctx, "/oauth2/userinfo"),
+-		subject_types_supported: opts.pairwiseSecret ? ["public", "pairwise"] : ["public"],
++		subject_types_supported: opts.advertisedMetadata?.subject_types_supported ?? (opts.pairwiseSecret ? ["public", "pairwise"] : ["public"]),
+ 		acr_values_supported: ["0"],
+ 		id_token_signing_alg_values_supported: (() => {
+ 			if (opts.disableJwtPlugin) return ["HS256"];
+diff --git a/dist/oauth-DVZXNLyX.d.mts b/dist/oauth-DVZXNLyX.d.mts
+index b4b734e7d602a2953216b9fef42b6b52a97feffa..2be0149560e52888d19bf9164396315578aca432 100644
+--- a/dist/oauth-DVZXNLyX.d.mts
++++ b/dist/oauth-DVZXNLyX.d.mts
+@@ -1989,6 +1989,9 @@ interface OAuthOptions<Scopes extends readonly Scope[] = InternallySupportedScop
+      * ["sub", "iss", "aud", "exp", "iat", "sid", "scope", "azp"]
+      */
+     claims_supported?: string[];
++    /** Idun privacy patch: advertise the restricted policy enforced by request hooks. */
++    subject_types_supported?: ("public" | "pairwise")[];
++    claims_parameter_supported?: boolean;
+     /**
+      * Advertised token_endpoint_auth_methods_supported located at
+      * /.well-known/oauth-authorization-server and
+@@ -2188,6 +2191,8 @@ interface OAuthOptions<Scopes extends readonly Scope[] = InternallySupportedScop
+    * @see https://openid.net/specs/openid-connect-core-1_0.html#PairwiseAlg
+    */
+   pairwiseSecret?: string;
++  /** Idun privacy patch: reject max_age/auth_time requests when enabling this. */
++  omitAuthTime?: boolean;
+   /**
+    * Resolves a `request_uri` at the authorize endpoint (PAR support).
+    *

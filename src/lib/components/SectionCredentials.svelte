@@ -29,46 +29,46 @@
 	.credentials {
 		display: flex;
 		flex-direction: column;
-		gap: .5rem;
+		gap: 0.5rem;
 	}
 
 	.intro {
 		font-size: 1rem;
 		line-height: 1.7;
 		color: var(--text-muted);
-		max-width: 640px;
-		margin-bottom: .5rem;
+		max-width: 40rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.cred {
 		padding: 1rem;
 		background: var(--surface);
-		border-radius: 6px;
+		border-radius: 0.5rem;
 		border: 1px solid var(--border);
 	}
 
 	.cred-name {
-		font-size: .875rem;
+		font-size: 0.875rem;
 		font-weight: 600;
 		color: var(--idun-light);
 		font-family: 'Lilex', monospace;
-		margin-bottom: .5rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.cred-grid {
 		display: grid;
-		grid-template-columns: 70px 1fr;
-		gap: .25rem .5rem;
-		font-size: .875rem;
+		grid-template-columns: 4.5rem 1fr;
+		gap: 0.25rem 0.5rem;
+		font-size: 0.875rem;
 	}
 
 	.label {
 		color: var(--text-dim);
 		font-weight: 600;
-		font-size: .875rem;
+		font-size: 0.875rem;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
-		padding-top: .125rem;
+		padding-top: 0.25rem;
 	}
 
 	.value {

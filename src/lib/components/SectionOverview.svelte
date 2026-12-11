@@ -32,17 +32,17 @@
 		font-size: 1rem;
 		line-height: 1.7;
 		color: var(--text-muted);
-		max-width: 640px;
+		max-width: 40rem;
 		margin-bottom: 1rem;
 	}
 
 	.columns {
 		display: grid;
 		grid-template-columns: 1fr 1fr;
-		gap: .5rem;
+		gap: 0.5rem;
 	}
 
-	@media (max-width: 540px) {
+	@media (max-width: 34rem) {
 		.columns {
 			grid-template-columns: 1fr;
 		}
@@ -51,16 +51,16 @@
 	.col {
 		padding: 1rem;
 		background: var(--surface);
-		border-radius: 6px;
+		border-radius: 0.5rem;
 		border: 1px solid var(--border);
 	}
 
 	.col-label {
-		font-size: .875rem;
+		font-size: 0.875rem;
 		font-weight: 600;
 		text-transform: uppercase;
 		letter-spacing: 0.1em;
-		margin-bottom: .5rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.col-label.is {
@@ -72,8 +72,8 @@
 	}
 
 	.col-item {
-		font-size: .875rem;
+		font-size: 0.875rem;
 		color: var(--text-muted);
-		padding: .25rem 0;
+		padding: 0.25rem 0;
 	}
 </style>

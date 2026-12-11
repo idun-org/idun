@@ -1,0 +1,259 @@
+{
+  "generatedAt": "2026-12-10T22:36:13.690Z",
+  "environment": "isolated-local-integration-test",
+  "syntheticAccountCount": 1,
+  "personaCount": 2,
+  "personaSelection": "test-only internal session fixture; production broker not implemented",
+  "callbackHostsAreSynthetic": true,
+  "issuer": "https://idun.staging.example",
+  "betterAuth": "1.7.30",
+  "oauthProvider": "1.7.30",
+  "registration": "adminCreateOAuthClient",
+  "realAltIdCredentialUsed": false,
+  "liveInlaggBankIdChanged": false,
+  "checks": {
+    "stableIssuerAndSubjectPerApplication": true,
+    "differentSubjectsAcrossApplications": true,
+    "differentSubjectsAcrossPersonasOnSameApplication": true,
+    "stableAcrossRestartAndSigningKeyRotation": true,
+    "noDefaultProfileSessionOrVerificationTimestamps": true,
+    "opaqueAccessTokensOnly": true,
+    "unregisteredResourcesCannotRequestJwtAccessTokens": true,
+    "noInternalIdInTokenResponsesDecodedIdTokensOrUserInfo": true,
+    "noCprOrRawAltIdProofInClaims": true
+  },
+  "runs": [
+    {
+      "host": "indlaeg.staging.example",
+      "persona": 0,
+      "round": 1,
+      "kid": "4b936806-c566-48eb-8b29-b049898d7602",
+      "iss": "https://idun.staging.example",
+      "sub": "g0hI4KM/FkVfJQza0ZoYDtXc6HrK1z+8/pUREPN6S58=",
+      "userInfoSub": "g0hI4KM/FkVfJQza0ZoYDtXc6HrK1z+8/pUREPN6S58=",
+      "accessTokenOpaque": true,
+      "idTokenKeys": [
+        "acr",
+        "at_hash",
+        "aud",
+        "exp",
+        "iat",
+        "identity_environment",
+        "identity_provider",
+        "identity_verified",
+        "iss",
+        "nonce",
+        "sub"
+      ],
+      "userInfoKeys": [
+        "identity_environment",
+        "identity_provider",
+        "identity_verified",
+        "sub"
+      ]
+    },
+    {
+      "host": "vionio.staging.example",
+      "persona": 0,
+      "round": 1,
+      "kid": "4b936806-c566-48eb-8b29-b049898d7602",
+      "iss": "https://idun.staging.example",
+      "sub": "d60hMu87VcRc9ICrKY9+RzdJdkrLj5EoTLhcLKfw1Ig=",
+      "userInfoSub": "d60hMu87VcRc9ICrKY9+RzdJdkrLj5EoTLhcLKfw1Ig=",
+      "accessTokenOpaque": true,
+      "idTokenKeys": [
+        "acr",
+        "at_hash",
+        "aud",
+        "exp",
+        "iat",
+        "identity_environment",
+        "identity_provider",
+        "identity_verified",
+        "iss",
+        "nonce",
+        "sub"
+      ],
+      "userInfoKeys": [
+        "identity_environment",
+        "identity_provider",
+        "identity_verified",
+        "sub"
+      ]
+    },
+    {
+      "host": "indlaeg.staging.example",
+      "persona": 1,
+      "round": 1,
+      "kid": "4b936806-c566-48eb-8b29-b049898d7602",
+      "iss": "https://idun.staging.example",
+      "sub": "UdbaKiNb52Sqm2X3PE45932hELib87+9h0JDjx5pEfQ=",
+      "userInfoSub": "UdbaKiNb52Sqm2X3PE45932hELib87+9h0JDjx5pEfQ=",
+      "accessTokenOpaque": true,
+      "idTokenKeys": [
+        "acr",
+        "at_hash",
+        "aud",
+        "exp",
+        "iat",
+        "identity_environment",
+        "identity_provider",
+        "identity_verified",
+        "iss",
+        "nonce",
+        "sub"
+      ],
+      "userInfoKeys": [
+        "identity_environment",
+        "identity_provider",
+        "identity_verified",
+        "sub"
+      ]
+    },
+    {
+      "host": "vionio.staging.example",
+      "persona": 1,
+      "round": 1,
+      "kid": "4b936806-c566-48eb-8b29-b049898d7602",
+      "iss": "https://idun.staging.example",
+      "sub": "lssD96vhA8EW3hHr7J5IdMTifaf1HOPsVsPBXbn4mdM=",
+      "userInfoSub": "lssD96vhA8EW3hHr7J5IdMTifaf1HOPsVsPBXbn4mdM=",
+      "accessTokenOpaque": true,
+      "idTokenKeys": [
+        "acr",
+        "at_hash",
+        "aud",
+        "exp",
+        "iat",
+        "identity_environment",
+        "identity_provider",
+        "identity_verified",
+        "iss",
+        "nonce",
+        "sub"
+      ],
+      "userInfoKeys": [
+        "identity_environment",
+        "identity_provider",
+        "identity_verified",
+        "sub"
+      ]
+    },
+    {
+      "host": "indlaeg.staging.example",
+      "persona": 0,
+      "round": 2,
+      "kid": "d38ca47c-4b75-4f85-a687-de1a9adefd4a",
+      "iss": "https://idun.staging.example",
+      "sub": "g0hI4KM/FkVfJQza0ZoYDtXc6HrK1z+8/pUREPN6S58=",
+      "userInfoSub": "g0hI4KM/FkVfJQza0ZoYDtXc6HrK1z+8/pUREPN6S58=",
+      "accessTokenOpaque": true,
+      "idTokenKeys": [
+        "acr",
+        "at_hash",
+        "aud",
+        "exp",
+        "iat",
+        "identity_environment",
+        "identity_provider",
+        "identity_verified",
+        "iss",
+        "nonce",
+        "sub"
+      ],
+      "userInfoKeys": [
+        "identity_environment",
+        "identity_provider",
+        "identity_verified",
+        "sub"
+      ]
+    },
+    {
+      "host": "vionio.staging.example",
+      "persona": 0,
+      "round": 2,
+      "kid": "d38ca47c-4b75-4f85-a687-de1a9adefd4a",
+      "iss": "https://idun.staging.example",
+      "sub": "d60hMu87VcRc9ICrKY9+RzdJdkrLj5EoTLhcLKfw1Ig=",
+      "userInfoSub": "d60hMu87VcRc9ICrKY9+RzdJdkrLj5EoTLhcLKfw1Ig=",
+      "accessTokenOpaque": true,
+      "idTokenKeys": [
+        "acr",
+        "at_hash",
+        "aud",
+        "exp",
+        "iat",
+        "identity_environment",
+        "identity_provider",
+        "identity_verified",
+        "iss",
+        "nonce",
+        "sub"
+      ],
+      "userInfoKeys": [
+        "identity_environment",
+        "identity_provider",
+        "identity_verified",
+        "sub"
+      ]
+    },
+    {
+      "host": "indlaeg.staging.example",
+      "persona": 1,
+      "round": 2,
+      "kid": "d38ca47c-4b75-4f85-a687-de1a9adefd4a",
+      "iss": "https://idun.staging.example",
+      "sub": "UdbaKiNb52Sqm2X3PE45932hELib87+9h0JDjx5pEfQ=",
+      "userInfoSub": "UdbaKiNb52Sqm2X3PE45932hELib87+9h0JDjx5pEfQ=",
+      "accessTokenOpaque": true,
+      "idTokenKeys": [
+        "acr",
+        "at_hash",
+        "aud",
+        "exp",
+        "iat",
+        "identity_environment",
+        "identity_provider",
+        "identity_verified",
+        "iss",
+        "nonce",
+        "sub"
+      ],
+      "userInfoKeys": [
+        "identity_environment",
+        "identity_provider",
+        "identity_verified",
+        "sub"
+      ]
+    },
+    {
+      "host": "vionio.staging.example",
+      "persona": 1,
+      "round": 2,
+      "kid": "d38ca47c-4b75-4f85-a687-de1a9adefd4a",
+      "iss": "https://idun.staging.example",
+      "sub": "lssD96vhA8EW3hHr7J5IdMTifaf1HOPsVsPBXbn4mdM=",
+      "userInfoSub": "lssD96vhA8EW3hHr7J5IdMTifaf1HOPsVsPBXbn4mdM=",
+      "accessTokenOpaque": true,
+      "idTokenKeys": [
+        "acr",
+        "at_hash",
+        "aud",
+        "exp",
+        "iat",
+        "identity_environment",
+        "identity_provider",
+        "identity_verified",
+        "iss",
+        "nonce",
+        "sub"
+      ],
+      "userInfoKeys": [
+        "identity_environment",
+        "identity_provider",
+        "identity_verified",
+        "sub"
+      ]
+    }
+  ]
+}

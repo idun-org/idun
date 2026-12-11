@@ -23,39 +23,39 @@
 	.roadmap {
 		display: flex;
 		flex-direction: column;
-		gap: .25rem;
+		gap: 0.25rem;
 	}
 
 	.phase {
 		padding: 1rem;
 		background: var(--surface);
-		border-radius: 6px;
+		border-radius: 0.5rem;
 		border: 1px solid color-mix(in srgb, var(--phase-color) 15%, transparent);
-		border-left: 3px solid var(--phase-color);
+		border-left: 0.25rem solid var(--phase-color);
 	}
 
 	.phase-header {
 		display: flex;
 		align-items: center;
-		gap: .5rem;
-		margin-bottom: .5rem;
+		gap: 0.5rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.phase-time {
-		font-size: .875rem;
+		font-size: 0.875rem;
 		color: var(--phase-color);
 		font-family: 'Lilex', monospace;
 		font-weight: 600;
 	}
 
 	.phase-title {
-		font-size: .875rem;
+		font-size: 0.875rem;
 		font-weight: 600;
 		color: var(--text);
 	}
 
 	.phase-item {
-		font-size: .875rem;
+		font-size: 0.875rem;
 		color: var(--text-muted);
 		line-height: 1.6;
 		padding-left: 1rem;

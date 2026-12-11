@@ -19,46 +19,46 @@
 	.stack {
 		display: flex;
 		flex-direction: column;
-		gap: .25rem;
+		gap: 0.25rem;
 	}
 
 	.layer {
 		padding: 1rem;
 		background: var(--surface);
-		border-radius: 6px;
+		border-radius: 0.5rem;
 		border: 1px solid color-mix(in srgb, var(--layer-color) 20%, transparent);
-		border-left: 3px solid var(--layer-color);
+		border-left: 0.25rem solid var(--layer-color);
 	}
 
 	.layer-header {
 		display: flex;
 		align-items: center;
-		gap: .5rem;
-		margin-bottom: .5rem;
+		gap: 0.5rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.layer-num {
-		font-size: .875rem;
+		font-size: 0.875rem;
 		color: var(--layer-color);
 		font-weight: 700;
 		font-family: 'Lilex', monospace;
 	}
 
 	.layer-name {
-		font-size: .875rem;
+		font-size: 0.875rem;
 		font-weight: 600;
 		color: var(--text);
 	}
 
 	.layer-detail {
-		font-size: .875rem;
+		font-size: 0.875rem;
 		color: var(--text-muted);
 		line-height: 1.6;
-		margin-bottom: .5rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.layer-examples {
-		font-size: .875rem;
+		font-size: 0.875rem;
 		color: var(--text-dim);
 		font-family: 'Lilex', monospace;
 	}

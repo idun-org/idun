@@ -29,21 +29,21 @@
 	.questions {
 		display: flex;
 		flex-direction: column;
-		gap: .5rem;
+		gap: 0.5rem;
 	}
 
 	.intro {
 		font-size: 1rem;
 		line-height: 1.7;
 		color: var(--text-muted);
-		max-width: 640px;
-		margin-bottom: .5rem;
+		max-width: 40rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.question {
 		padding: 1rem;
 		background: var(--surface);
-		border-radius: 6px;
+		border-radius: 0.5rem;
 		border: 1px solid var(--border);
 	}
 
@@ -51,22 +51,22 @@
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
-		margin-bottom: .5rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.question-title {
-		font-size: .875rem;
+		font-size: 0.875rem;
 		font-weight: 600;
 		color: var(--text);
 	}
 
 	.question-status {
-		font-size: .75rem;
+		font-size: 0.75rem;
 		font-weight: 600;
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
-		padding: .25rem .75rem;
-		border-radius: 3px;
+		padding: 0.25rem 0.75rem;
+		border-radius: 0.25rem;
 	}
 
 	.question-status.open {
@@ -82,14 +82,14 @@
 	}
 
 	.question-detail {
-		font-size: .875rem;
+		font-size: 0.875rem;
 		color: var(--text-muted);
 		line-height: 1.6;
-		margin-bottom: .5rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.question-approaches {
-		font-size: .875rem;
+		font-size: 0.875rem;
 		line-height: 1.5;
 	}
 
@@ -98,7 +98,7 @@
 		font-weight: 600;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
-		font-size: .875rem;
+		font-size: 0.875rem;
 	}
 
 	.approaches-text {

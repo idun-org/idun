@@ -1,0 +1,121 @@
+{
+  "routes": [
+    [
+      "/",
+      200,
+      "Open identity for an independent internet \u2014 Idun"
+    ],
+    [
+      "/project",
+      200,
+      "The Idun project \u2014 Idun"
+    ],
+    [
+      "/principles",
+      200,
+      "Principles for shared infrastructure \u2014 Idun"
+    ],
+    [
+      "/individuals",
+      200,
+      "An identity you can understand \u2014 Idun"
+    ],
+    [
+      "/organisations",
+      200,
+      "Independent services need independent infrastructure \u2014 Idun"
+    ],
+    [
+      "/technology",
+      200,
+      "Open technology, visible foundations \u2014 Idun"
+    ],
+    [
+      "/privacy",
+      200,
+      "Trust without surveillance \u2014 Idun"
+    ],
+    [
+      "/governance",
+      200,
+      "Who holds the infrastructure? \u2014 Idun"
+    ],
+    [
+      "/supporters",
+      200,
+      "Help build an independent internet \u2014 Idun"
+    ],
+    [
+      "/roadmap",
+      200,
+      "The work ahead \u2014 Idun"
+    ],
+    [
+      "/faq",
+      200,
+      "Questions worth asking \u2014 Idun"
+    ],
+    [
+      "/contact",
+      200,
+      "Let\u2019s build this together \u2014 Idun"
+    ],
+    [
+      "/stack",
+      200,
+      "The six layers \u2014 Idun protocol"
+    ],
+    [
+      "/flow",
+      200,
+      "User flows \u2014 Idun protocol"
+    ],
+    [
+      "/credentials",
+      200,
+      "Credential types \u2014 Idun protocol"
+    ],
+    [
+      "/resilience",
+      200,
+      "Resilience model \u2014 Idun protocol"
+    ],
+    [
+      "/standards",
+      200,
+      "Standards &amp; specs \u2014 Idun protocol"
+    ],
+    [
+      "/open",
+      200,
+      "Open questions \u2014 Idun protocol"
+    ],
+    [
+      "/sign-in",
+      200,
+      "Sign in \u00b7 Idun"
+    ],
+    [
+      "/create-account",
+      200,
+      "Create account \u00b7 Idun"
+    ],
+    [
+      "/auth/reset",
+      200,
+      "Reset password \u00b7 Idun"
+    ],
+    [
+      "/.well-known/openid-configuration",
+      200,
+      "JSON"
+    ],
+    [
+      "/not-a-page",
+      404,
+      ""
+    ]
+  ],
+  "anchorErrors": [],
+  "componentBlocks": "Passed: one architecture figure per project/technology document; repository introduction precedes list; insertion markers absent from rendered HTML"
+}

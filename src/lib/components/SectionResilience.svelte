@@ -28,7 +28,7 @@
 		font-size: 1rem;
 		line-height: 1.7;
 		color: var(--text-muted);
-		max-width: 640px;
+		max-width: 40rem;
 		margin-bottom: 1rem;
 	}
 
@@ -41,23 +41,23 @@
 	.scenario {
 		padding: 1rem;
 		background: var(--surface);
-		border-radius: 6px;
+		border-radius: 0.5rem;
 		border: 1px solid var(--border);
 	}
 
 	.scenario-title {
-		font-size: .875rem;
+		font-size: 0.875rem;
 		font-weight: 600;
 		color: var(--text);
-		margin-bottom: .5rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.outcome {
-		margin-bottom: .5rem;
+		margin-bottom: 0.5rem;
 	}
 
 	.outcome-label {
-		font-size: .875rem;
+		font-size: 0.875rem;
 		font-weight: 600;
 		text-transform: uppercase;
 		letter-spacing: 0.08em;
@@ -72,7 +72,7 @@
 	}
 
 	.outcome-text {
-		font-size: .875rem;
+		font-size: 0.875rem;
 		color: var(--text-muted);
 		line-height: 1.5;
 	}
