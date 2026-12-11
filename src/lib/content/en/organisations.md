@@ -1,33 +1,29 @@
-If you run a publication, association or online community, you already have enough to look after. We're building Idun to give independent services a shared way to handle sign-in and, when needed, identity verification.
+Idun is being built for publications, associations and communities that need shared sign-in and, where required, identity verification.
 
-## Keep your service independent
+## Keep your own accounts and rules
 
-Your publication keeps its editorial choices. Your association keeps its membership rules. Your community keeps its moderation and appeals process. Continue with Idun would help people sign in, while you continue to run the service they came to use.
+Continue with Idun would handle sign-in while your service keeps its membership, moderation and access rules.
 
-The early account provider uses OpenID Connect. There's a reusable client package and test integrations in the code. Application registration is handled by an operator for now; we don't yet offer a public registration dashboard or general production onboarding.
+The early provider uses OpenID Connect. A reusable client package and test integrations exist in the code. Application registration is handled by an operator; public registration and general production onboarding aren't available.
 
-## Separation, verification and association do different jobs
+## Decide what you need to know
 
-Pairwise identifiers let people return to your service without giving unrelated services a common account ID. Identity verification can separately establish that an account belongs to a real person. Association will let someone deliberately show that selected digital identities belong together, after proving control of them.
+Start with the reason for an identity check. What does your service need to know, and what can you leave out? Explain the request before asking someone to share information.
 
-These aren't levels of disclosure to work through. Receiving a verification result won't reveal someone's other identities. Hosting their social account won't make an association public. Services sharing a sign-in sector can receive the same pairwise identifier, so sector choices need care when registering an application.
+Identity claims are disabled by default and limited to approved first-party applications when enabled. Verification doesn't prove that an account is unique or replace moderation and support.
 
-AT Protocol DIDs and PDS hosting cover continuity and data hosting. The DID identifies a social identity; its PDS hosts the account and data. PDS hosting is fundamental to Idun, with self-service integration still planned. [Read about all five mechanisms](/technology#the-foundations-of-idun).
+## Keep sign-in and association separate
 
-## Ask for less, with a clearer purpose
+Pairwise identifiers stop unrelated service sectors receiving a common account ID. Services in the same sector can receive the same identifier, so registration needs to reflect that boundary.
 
-If you need to verify someone's identity, start with the reason. What do you need to know, and what can you leave out? Explain that to the person before asking them to share anything.
+Verification won't reveal someone's other identities. Planned association controls will let people prove control of selected accounts and choose whether to disclose the relationship.
 
-Idun aims to make wallet verification easier to integrate and to limit the information your service receives. In the current version, sharing identity claims is disabled by default and limited to approved first-party applications when enabled. Verification doesn't prove that an account is unique, and it won't replace your own moderation or support work.
+AT Protocol identity covers a lasting DID and PDS hosting. Early hosting tools exist; self-service integration is still planned. [Read about the five foundations](/technology#the-foundations-of-idun).
 
-## Try it with a real use case
+## Discuss a pilot
 
-A publication might want readers to sign in and return to their subscriptions. An association might need access to a members' area. A software team might want to test the account provider with a small application. Each is a useful starting point for a conversation.
+A readers' login, members' area or small test application would give us a specific use case to work on together.
 
-Before a pilot, we'd need to agree what to test, what information to share, how existing accounts are linked and who helps when something goes wrong. Existing accounts mustn't be linked just because a name or email address matches.
+Before starting, we'd agree the information shared, how existing accounts are linked, what to test and who provides support. Accounts mustn't be linked solely because names or emails match.
 
-## Become a pilot partner
-
-We'd like to hear from organisations willing to try a small, clearly defined integration. Your experience could help us improve the sign-in journey, understand accessibility needs and decide what support a shared service should provide.
-
-[Read the technical details](/technology), [see the ways to take part](/supporters) or [get in touch](/contact). Talking about a pilot doesn't commit you to adopting or funding Idun.
+No third-party pilots are confirmed. [Contact the project](/contact) to discuss one, or [read the integration details](/technology#continue-with-idun-integration).

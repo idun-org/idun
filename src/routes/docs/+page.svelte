@@ -10,7 +10,7 @@
 
 <header>
   <h1>Docs</h1>
-  <p>Resources for bringing Idun to your website.</p>
+  <p>Badge artwork and integration references.</p>
 </header>
 
 <section>
@@ -25,7 +25,7 @@
 
 <section>
   <h2>Working with Idun</h2>
-  <p>Read about the account provider, wallet verification and social identity hosting, or talk to us about trying an integration.</p>
+  <p>Find the code and integration details for accounts, wallet verification and social identity hosting.</p>
   <nav aria-label="Developer resources">
     <a href="/technology">How Idun works</a>
     <a href="https://github.com/idun-org/idun">Source code</a>

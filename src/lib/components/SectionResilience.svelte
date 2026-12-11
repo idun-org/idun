@@ -4,8 +4,8 @@
 
 <div class="resilience">
 	<p class="intro">
-		Idun's architecture ensures no single entity — including Idun itself — is a point of failure.
-		The principle: if any one node disappears, recovery requires zero cooperation from that node.
+		These early scenarios explore recovery if a provider closes. They assume portable credentials
+		and replication that aren't implemented in Idun.
 	</p>
 
 	{#each resilience as item}

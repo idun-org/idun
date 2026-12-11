@@ -1,27 +1,19 @@
-There are several ways to help Idun, whether you write software, run a community, study digital rights or simply want more choice about how you sign in.
+You can support the idea, test an integration or contribute to development and research.
 
 ## A declaration of support
 
-> We support the development of open, independent digital identity infrastructure that protects people's privacy.
->
-> People should have more control over their digital identities. Organisations should be able to check the information they need without unnecessary dependence on dominant technology platforms.
->
-> We support Idun's aim to bring trusted identity verification to independent digital services through open-source technology.
+> We support Idun's aim to give people and organisations more choice over digital identity, through open technology and services that protect privacy.
 
-Supporting the vision doesn't commit you to funding, using or integrating Idun. We'd agree with you before publishing your name or your organisation's support.
+Support doesn't commit you to funding, using or integrating Idun. We'd ask before publishing your name or your organisation's involvement.
 
 ## Supporters
 
-You can support the idea and its [principles](/principles) without taking on a technical role. We don't have confirmed supporters to list here yet. If you'd like to discuss the declaration, [get in touch](/contact).
+There are no confirmed supporters to list yet. [Contact the project](/contact) if you'd like to support the declaration and [principles](/principles).
 
 ## Pilot partners
 
-If you run a service, you could help us try Idun with a real use case. That might mean testing sign-in, checking how people understand permissions or seeing whether a verification requirement fits your needs.
-
-We'd agree the scope and responsibilities before starting. Trying a pilot doesn't commit you to launching it publicly. [Read about Idun for organisations](/organisations).
+Run a service? Help test sign-in, permissions or a verification requirement with a small integration. We'd agree the scope and responsibilities first. [Read about pilots](/organisations#discuss-a-pilot).
 
 ## Project partners
 
-You could also contribute development, research, funding or help with governance. We'd work out the role together and describe it publicly only with your agreement.
-
-The [source repositories](/technology#open-source-projects) are a good starting point for developers. We'd also value help understanding privacy, accessibility and the needs of the people and organisations who might use Idun.
+We need help with code review, wallet testing, privacy, accessibility, funding and governance. Start with the [repositories](/technology#open-source-projects) or [tell us where you'd like to contribute](/contact).

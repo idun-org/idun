@@ -1,73 +1,75 @@
-Here are answers about the current early version of Idun. Some features depend on how the service is configured. The homepage demo is separate: it doesn't create an account or check your identity.
+Answers about the early version of Idun. Availability depends on how the service is configured.
 
 ## What are the five parts of Idun?
 
-Pairwise identifiers keep unrelated services from being given a common account ID. Identity verification establishes that an account belongs to a real person. Association lets you choose which digital identities to connect. An AT Protocol DID gives a social identity a lasting identifier, and a PDS hosts its account and data. [See how the five mechanisms fit together](/technology#the-foundations-of-idun).
+Identity verification, identity separation, identity association, AT Protocol identity and ActivityPub identity. They cover checking identity evidence, keeping accounts separate, connecting them by choice and using portable or federated social identities. [See the five foundations and their status](/technology#the-foundations-of-idun).
 
 ## Does verifying my identity connect my other accounts?
 
-No. Verification and association have separate purposes. Verification checks identity evidence; association is a deliberate choice to disclose that selected identities belong together. The association controls are still planned and will require proof of control of each selected identity. Sharing an owner, a verification result or a host must not publish a relationship.
+No. Verification checks identity evidence. Association is a separate choice to disclose that selected accounts belong together. The association controls are planned and will require proof of control of each account. Shared ownership, verification or hosting must not publish a relationship.
 
 ## How is a DID different from a pairwise identifier?
 
-A pairwise identifier supports continuity within a service sector while keeping unrelated sectors separate. An AT Protocol DID identifies a social identity over time, including through a supported move to another PDS. Using the same public DID in several places makes that identity recognisable there. Idun must not replace a private pairwise sign-in identifier with that public DID.
+A pairwise identifier lets a service recognise your account while keeping unrelated service sectors separate. An AT Protocol DID is a lasting public social identifier, preserved through a supported move to another PDS. Reusing the same DID makes that identity recognisable. It mustn't replace a private pairwise sign-in identifier.
 
 ## Can I move my social identity to another host?
 
-AT Protocol supports moving an account and data to another PDS while keeping its DID, with the right control and migration steps. Idun has early PDS hosting tools; self-service management and migration through Idun are still planned. A private Idun account must not become the only way to recover or move a social identity.
+AT Protocol supports moving an account and data to another PDS while keeping its DID, with the required control and migration steps. Idun has early hosting tools; self-service management and migration are planned. Recovery and migration mustn't depend solely on a private Idun account.
 
-## What is the difference between signing in and verifying my identity?
+## How is signing in different from verification?
 
-Signing in shows that you control your Idun account. Verification checks identity evidence from a supported wallet. A service can offer Idun sign-in without asking for verification; if it does need verification, that's an extra step.
+Signing in proves control of an Idun account. Verification checks evidence from a supported wallet. A service can offer sign-in without requiring verification.
 
 ## Does Idun need to know my legal name?
 
-The current AltID process briefly requests a full name to check an identity presentation, then discards it before saving the result. That's separate from your account profile name. We'd like to offer more targeted checks in future, but the current version doesn't support choosing individual attributes for every use case.
+The current AltID process briefly requests a full name to check a presentation, then discards it before saving the result. This is separate from your account profile name. Choosing individual attributes to verify isn't generally supported yet.
 
-## Can I participate using a pseudonym?
+## Can I use a pseudonym?
 
-That depends on the service you join. Checking identity doesn't have to mean publishing a legal name, but each service sets its own profile rules. A pseudonym also doesn't make you anonymous to everyone handling the sign-in or verification.
+Each service sets its own profile rules. Identity verification doesn't require a public legal name, but a pseudonym doesn't make you anonymous to everyone handling the exchange.
 
 ## What information does Idun receive and store?
 
-Idun handles account details, sessions and application permissions. Wallet verification also processes a presentation and saves a limited verification record. The current process doesn't save raw presentations or CPR numbers. The [privacy page](/privacy) explains what is received, kept and shared.
+Account details, sessions and application permissions. Wallet verification processes a presentation and saves a limited check record. The current process doesn't save raw presentations or CPR numbers. [Read what Idun receives, stores and shares](/privacy).
 
-## What information does a connected service receive?
+## What does a connected service receive?
 
-Ordinary sign-in shares a pairwise identifier, without your private account ID, name, email or social identities. Unrelated service sectors get different identifiers; services sharing a sector can receive the same one. Approved first-party applications can separately request a minimal verification result with consent, when claim sharing is enabled. A service doesn't get your wallet's contents or a list of your other identities.
+Ordinary sign-in shares a pairwise identifier, without your private account ID, name, email or social identities. Unrelated service sectors get different identifiers; services in the same sector can share one.
 
-## Can services track me across different websites?
+Approved first-party applications can separately request a minimal verification result with consent, when claim sharing is enabled. They don't receive your wallet contents or a list of other identities.
 
-Different account identifiers make it harder to link accounts through one shared ID. They don't prevent tracking through browser fingerprints, network timing or information you choose to publish. Ordinary Idun sign-in doesn't send your private email or profile details. Idun also knows which application is involved when you sign in.
+## Can services track me across websites?
+
+Pairwise identifiers prevent matching through one common sign-in ID. They don't prevent browser fingerprinting, network timing or recognition through information you publish. Idun knows which application is involved when you sign in.
 
 ## Can I disconnect a service?
 
-Yes, from your Idun account. This revokes its permissions and stored tokens at Idun. It doesn't delete information the service already has or necessarily sign you out of its own session straight away. You'll need to ask the service about deleting its records.
+Yes, from your Idun account. This revokes its permissions and stored tokens at Idun. It doesn't delete records the service already holds or necessarily end its local session. Ask the service about deleting its records.
 
 ## What happens if I lose access to my account?
 
-If you still have access to your email, you can use an email sign-in link or reset your password, provided email delivery is working. If you've lost access to that email too, there's no general automated recovery process yet. Your identity wallet can't currently restore the account for you.
+With access to your email and working email delivery, you can use an email sign-in link or reset your password. Without email access, there's no general automated recovery process yet. Your identity wallet can't currently restore the account.
 
 ## Can I use Idun without a national electronic identity?
 
-You can create an email-based account. A connected service may ask for identity verification as well, which would require a supported credential. The first wallet integration uses AltID. Support for other systems and alternative ways to verify still need work.
+Yes, you can create an email-based account. A service requiring verification would also need a supported credential. The first wallet integration uses AltID; other systems and alternative verification methods still need work.
 
 ## Does Idun replace AltID, MitID, BankID or EUDI Wallets?
 
-No. Idun aims to help independent services use relevant identity evidence from these systems. The current AltID connection is experimental; direct integrations with MitID, BankID and other national systems aren't available.
+No. Idun checks evidence from supported wallets. AltID is experimental; direct MitID, BankID and other national-provider integrations aren't available.
 
-## Who operates Idun and how is it funded?
+## Who runs Idun and pays for it?
 
-Idun is a project from Workshop Europa. A separate governance body and long-term funding model haven't been confirmed yet. [Read about governance and funding](/governance).
+Idun is a project from Workshop Europa. A separate governance body and long-term funding model haven't been confirmed. [Read about governance and funding](/governance).
 
 ## Can organisations host their own implementation?
 
-The code is available to read, but the three core repositories still need clear licences before we can offer unrestricted reuse. Hosting also takes the right credentials, trust settings, policies and operational support. The separate PDS toolkit uses AGPL-3.0-only for its original code.
+The code is available to read, but the three core repositories need clear licences before unrestricted reuse can be offered. Hosting also needs credentials, trust settings, policies and operational support. The separate PDS toolkit uses AGPL-3.0-only for its original code.
 
-## What happens if Idun ceases to operate?
+## What happens if Idun closes?
 
-The source and standards could help others carry on the work. They won't automatically move your account or keep sign-in working at connected services. We need a clear plan for closure, data export and continuity before wider use.
+The source and standards could help others continue the work. They won't automatically move accounts or keep sign-in working. Closure, data export and continuity plans are needed before wider use.
 
-## Is the homepage demonstration a real sign-in?
+## Is the homepage demo a real sign-in?
 
-No. It uses fixed examples to show the steps. You don't enter personal information, connect a wallet or grant access. To use the actual account interface, go to the [sign-in page](/sign-in).
+No. It uses fixed examples without personal information, a wallet or access permissions. Use the [account sign-in page](/sign-in) for the actual account interface.

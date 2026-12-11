@@ -1,37 +1,33 @@
-A local community, a favourite publication, an association you belong to: you should have a choice about how you sign in to the services you use. We're building Idun to help you keep identities separate, connect them when you choose and take a social identity with you when you change hosts.
+Idun is being built for people who use independent communities, publications and social platforms. It combines sign-in with choices about keeping identities separate, connecting accounts and changing hosts.
 
-## A familiar way to sign in
+## Sign in with Idun
 
-Imagine returning to a community you already use. You choose Continue with Idun, sign in and check what information the community is asking for. Then you return to the community. It still runs its own service and looks after its members.
+On a participating service, choose **Continue with Idun**, sign in and review what it's asking to receive. Then return to the service.
 
-You choose which services to connect. An Idun account won't create accounts elsewhere on your behalf. The account and permission screens are ready to try as an early version; services need to add an Idun integration before you can use it with them.
+The account and permission screens are available as an early version. Each service needs an Idun integration; creating an Idun account doesn't create accounts elsewhere.
 
 ## Keep identities separate, or connect them by choice
 
-For sign-in, pairwise identifiers give unrelated services different account identifiers. The aim is to stop them matching you through one common ID. This doesn't prevent other kinds of tracking, and using the same public social profile in several places still makes it recognisable.
+Unrelated services receive different account identifiers. This prevents matching through one common sign-in ID, though it doesn't prevent every kind of tracking. A public social profile remains recognisable wherever you use it.
 
-You may sometimes want to show that two identities are both yours. The planned association controls will let you choose the identities, prove that you control them and decide who can see the connection. Having the same private Idun account won't publish that connection for you.
+Planned association controls will let you prove that selected accounts are yours and choose who can see the connection. Having the same private Idun account won't publish it.
 
-## Verification when it has a purpose
+## Verify when a service needs it
 
-Signing in shows that you control an account. Some services may also need to check something about your identity. That's a separate step, and it doesn't have to mean putting your legal name on your public profile.
+Signing in proves account control. Identity verification is a separate check, and doesn't require publishing your legal name on your profile.
 
-Our first wallet integration uses Danish AltID. It's still experimental, and we haven't completed a real wallet exchange yet. You can create an email-based Idun account without AltID, though a service that requires identity verification may need a supported wallet before it lets you in.
+You can create an email-based account without AltID. A service requiring verification would also need a supported wallet. The first AltID integration is experimental and still needs a real wallet test.
 
-## Understand what you share
+## See what you share
 
-Before you connect a service, its permission screen shows what it's asking for. Ordinary sign-in shares a pairwise account identifier, without your private name, email or social identities. A service may separately ask for a permitted verification result. Read the service's own privacy information too, so you know how it uses what you share.
+Ordinary sign-in shares a pairwise identifier, without your private name, email or social identities. A service may separately request a permitted verification result. Its own privacy policy explains what it does with that information.
 
-You can see connected applications in your Idun account and disconnect them there. Disconnecting stops them using the permissions and tokens stored at Idun. It doesn't delete information they've already received or necessarily sign you out of their own service straight away.
+You can disconnect applications in your Idun account. This revokes permissions and stored tokens at Idun; it doesn't delete information a service already has or necessarily end its session.
 
-## Take your social identity with you
+## Move your social identity
 
-An AT Protocol DID is the lasting identifier for a social identity. Its Personal Data Server, or PDS, hosts the account and its data. A supported move to another PDS can keep the same DID, so a change of host doesn't mean starting with a new identity.
+An AT Protocol DID is a lasting social identifier. Its Personal Data Server, or PDS, hosts the account and data. A supported move to another PDS keeps the DID.
 
-PDS hosting is a core part of Idun. Early tools exist; managing several independent identities through your Idun account is still planned. That management must keep private ownership links out of public information. [See the five mechanisms](/technology#the-foundations-of-idun) for what each part does and where the work stands.
+Early hosting tools exist. Managing several independent identities and migrating them through your Idun account are still planned. [See the current status](/technology#the-foundations-of-idun).
 
-## Find out more
-
-Idun won't replace your identity wallet or the rules of the communities you join. We're working towards a useful sign-in option, and there's still work to do before it can be offered widely.
-
-[Read about privacy](/privacy), [find answers to common questions](/faq) or [open the sign-in page](/sign-in). You can also try the homepage demonstration without entering any personal information.
+[Try the sign-in demo](/#experience), [read about privacy](/privacy) or [open the account sign-in page](/sign-in).

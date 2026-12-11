@@ -9,7 +9,7 @@
     </ul>
     <p aria-hidden="true">↕</p>
     <strong>Idun <span>Sign-in & information you agree to share</span></strong>
-    <figcaption>An example of how services could connect. Each keeps its own data and rules. Posts, contacts and followers aren’t automatically shared between them.</figcaption>
+    <figcaption>Example services, each with its own data and rules. Posts, contacts and followers aren’t automatically shared.</figcaption>
   {:else}
     <ol aria-label="Account and verification responsibilities">
       <li><span>Identity evidence</span><strong>Issuers & wallets</strong><small>AltID is experimental · Other wallets planned</small></li>
@@ -21,8 +21,8 @@
       <h3>Portable social identity & hosting</h3>
       <dl><dt>AT Protocol DID</dt><dd>A lasting social identifier, separate from a pairwise sign-in identifier.</dd><dt>PDS</dt><dd>The current home for the account, repository and files. Early hosting tools exist; Idun management is planned.</dd></dl>
     </section>
-    <aside>Identity association is the planned connection you choose between selected identities, after proving control. Verification and shared hosting must not publish that relationship.</aside>
-    <figcaption>These are separate responsibilities, not steps everyone must follow. Idun uses AltID and the EUDI verifier for wallet checks; PDS hosting has its own service boundary.</figcaption>
+    <aside>Planned association checks will require proof of control of each selected identity. You choose who can see the connection.</aside>
+    <figcaption>AltID and the EUDI verifier handle wallet checks inside Idun. PDS hosting is a separate service.</figcaption>
   {/if}
 </figure>
 

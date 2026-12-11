@@ -4,8 +4,7 @@
 
 <div class="questions">
 	<p class="intro">
-		These are known gaps and unresolved design decisions in the current protocol architecture.
-		They are published openly to invite collaboration and to be honest about what remains unsolved.
+		Unresolved questions from the early protocol proposal.
 	</p>
 
 	{#each openQuestions as q}

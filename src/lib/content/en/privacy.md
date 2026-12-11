@@ -1,51 +1,45 @@
-You decide which identities stay separate and which you want to connect. Idun uses five mechanisms to support that choice: pairwise identifiers, identity verification, identity association, an AT Protocol DID and PDS hosting.
-
-This page explains how the current early version handles information. A separate legal privacy notice, including the operator's details, lawful bases, retention and rights procedures, is still needed before wider public use.
+This page describes how the early version of Idun handles information. A legal privacy notice covering the operator, lawful bases, retention and rights procedures is still needed before wider public use.
 
 ## Signing in, verification and association
 
-When you **sign in**, you prove account control. **Human identity verification** checks evidence from a supported wallet. **Identity association** deliberately discloses that you control selected digital identities. An account-control association is not proof of legal identity or unique personhood. Browser persona selection and signed association issuance are still planned.
+**Signing in** proves account control. **Identity verification** checks evidence from a supported wallet. **Identity association** lets you disclose that selected accounts belong to you, after proving control of them. Association doesn't prove legal identity or that you have only one account.
 
-A community could allow a pseudonym while asking for a verification result. That wouldn't make you anonymous to everyone involved: Idun, the wallet issuer and the community may each handle information about you.
+Browser persona selection and signed association issuance are still planned. Sharing an account, verification result or PDS must not publish a relationship between identities.
 
 ## Separate by default, connected by choice
 
-Pairwise identifiers prevent unrelated service sectors being given a shared account ID. Identity verification checks evidence about the person behind an account. Neither should disclose that you also control another identity.
+Unrelated service sectors receive different pairwise identifiers. Services in the same sector can receive the same one. Different identifiers prevent matching through a shared sign-in ID, but don't prevent tracking through browser fingerprints, network timing or information you publish.
 
-The planned association controls will let you prove control of selected identities and choose whether to share their relationship with one authorised service or publish it. Keeping several identities in a private account inventory won't create a public association. Withdrawing permission stops future sharing, but a relationship already shared or published may remain in other people's records.
+Planned association controls will let you share a connection with one authorised service or make it public. Withdrawing permission stops future sharing; copies of a relationship already shared or published may remain elsewhere.
 
-## A portable identity still has a public identity
+## Portable social identities
 
-An AT Protocol DID gives a social identity a lasting identifier, and a PDS hosts its account and data. A supported move to another PDS can preserve the DID. Portability doesn't make that public identity unrecognisable: using the same DID across services lets people recognise it.
+An AT Protocol DID is a lasting public identifier. Its PDS hosts the account and data. A supported move to another PDS can preserve the DID, so the identity stays recognisable.
 
-Idun's planned hosting management must keep the private owner and any sibling identities out of public metadata. Sharing a host shows that accounts use the same provider; it doesn't prove they have the same owner. Idun's self-service management and migration tools are still planned. [Read about the five mechanisms](/technology#the-foundations-of-idun).
+Idun's planned hosting management must keep private ownership and sibling identities out of public metadata. Sharing a host shows that accounts use the same provider, not that they have the same owner. Self-service management and migration through Idun are still planned.
 
 ## What Idun receives
 
-The account system handles your email address, profile details, password credentials if you use a password, and session information. When you connect an application, Idun also knows which service is asking for access and which account gives permission.
+The account system handles your email address, profile details, password credentials if used, and session information. Idun also knows which registered application asks you to sign in and which account grants permission.
 
-The current AltID process briefly requests a full name as part of checking an identity presentation linked to its holder. It checks the name, then discards it before saving the result. It doesn't request or store a CPR number, and it doesn't save the raw wallet presentation. This process doesn't yet offer general age-only checks or a choice of individual attributes to verify.
+The current AltID process briefly requests a full name to check an identity presentation linked to its holder. It discards the name before saving the result. It doesn't request or store a CPR number or save the raw wallet presentation. General age-only checks and a choice of individual attributes aren't available.
 
 ## What Idun stores
 
-Idun keeps the records needed for accounts, sign-in sessions, registered applications, permissions and OAuth tokens. Verification adds a limited record: the provider, credential type, test or production environment, verification and expiry times, and a description of the check. Separate transaction records help track the exchange and prevent a response being used twice.
+Idun keeps account, session, application, permission and OAuth-token records. Verification adds the provider, credential type, test or production environment, verification and expiry times, and a description of the check. Separate transaction records track the exchange and prevent a response being used twice.
 
-In the current version, identity status lasts up to 24 hours, or less if the credential expires sooner. Cleanup tools remove expired identity records after a further 30 days. We still need to settle the wider rules for keeping account data, logs and backups.
+Identity status lasts up to 24 hours, or less if the credential expires sooner. Cleanup tools remove expired identity records after a further 30 days. Retention rules for other account data, logs and backups still need to be settled.
 
 ## What a connected service receives
 
-Ordinary sign-in supplies a pairwise identifier, with different subjects for unrelated service sectors. It doesn't supply the private account ID, name, email, other social identities or precise verification times. Services sharing a sector can share the same subject. The persona foundation is tested to keep two personas distinct even on one service; choosing personas in the browser still needs implementation. Pairwise identifiers do not prevent correlation through network timing, browser fingerprints or information you choose to publish.
+Ordinary sign-in shares a pairwise identifier. It doesn't share your private account ID, name, email, other social identities or precise verification times. The persona model is tested to keep two personas distinct even on one service; browser persona selection isn't implemented yet.
 
-Identity claims describe a presentation that Idun has checked; they aren't copies of your government credential. Sharing those claims is disabled by default and limited to approved first-party applications when enabled. Your posts, contacts and activity aren't automatically shared between services.
+Approved first-party applications can request a minimal verification result with consent, when claim sharing is enabled. Sharing is disabled by default. These claims describe Idun's check, rather than passing on a government credential. Posts, contacts and activity aren't automatically shared between services.
 
-## Tracking and the limits of separation
-
-Different account identifiers don't prevent every kind of tracking. Services may still be able to recognise you through information you publish, browser fingerprints, network timing or their own tracking tools. Ordinary Idun sign-in doesn't send your name or email to them. Idun also sees which registered application asks you to sign in.
-
-We want to reduce how much information these exchanges reveal. The current service doesn't provide complete anonymity or make accounts impossible to link.
+A service sets its own profile rules. It may allow a pseudonym, but that doesn't make you anonymous to Idun, the wallet issuer or the service.
 
 ## Disconnecting and recovering access
 
-You can disconnect applications from your Idun account. This revokes their permissions and the stored access tokens at Idun. An ID token already issued stays valid until it expires, and a service may keep its own signed-in session and records.
+Disconnecting an application revokes its permissions and stored access tokens at Idun. An issued ID token remains valid until expiry. The service may also keep its own session and records.
 
-Password recovery and email-link sign-in depend on access to your account email and working email delivery. A national identity credential can't currently recover an Idun account for you. [Read more in the FAQ](/faq).
+Password recovery and email-link sign-in depend on access to your account email and working email delivery. A national identity credential can't currently recover an Idun account. [Read the recovery FAQ](/faq#what-happens-if-i-lose-access-to-my-account).

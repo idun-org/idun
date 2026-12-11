@@ -34,7 +34,7 @@
   </article>
 </section>
 
-<aside class="article-end"><p>Want to know more about Idun?</p><a href="/project">Read about the project</a><a href="/contact">Get in touch</a></aside>
+<aside class="article-end">{#if article.slug !== 'project'}<a href="/project">Project background</a>{/if}{#if article.slug !== 'contact'}<a href="/contact">Contact the project</a>{/if}</aside>
 
 <style>
   .article-heading { max-inline-size: 63rem; padding-block: 4.5rem 3.5rem; }
@@ -50,7 +50,6 @@
   nav a:hover { color: var(--text); text-decoration: underline; }
   .prose { min-inline-size: 0; max-inline-size: 47rem; }
   .article-end { display: flex; flex-wrap: wrap; gap: 1rem 2rem; border-block-start: 1px solid var(--border); padding-block: 2rem; margin-block-start: 4rem; font-size: 0.875rem; }
-  .article-end p { flex: 1 1 100%; margin: 0; font-family: var(--editorial-font); font-size: 1.5rem; }
   @media (max-width: 64rem) { .document { grid-template-columns: 12rem minmax(0, 1fr); gap: 2.5rem; } }
   @media (max-width: 48rem) { .article-heading { padding-block: 3rem; } .document { grid-template-columns: 1fr; gap: 2.5rem; } .document > nav { position: static; max-block-size: none; } nav ol { columns: 2; gap: 2rem; } nav li { break-inside: avoid; } }
   @media (max-width: 28rem) { nav ol { columns: 1; } }

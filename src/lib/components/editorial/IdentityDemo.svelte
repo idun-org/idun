@@ -7,12 +7,12 @@
     heading?.focus()
   }
   const steps = [
-    { title: 'Visit a service you like', body: 'You arrive at a publication, association or community that offers Idun sign-in.', detail: 'Example only · No service is connected' },
-    { title: 'Choose Continue with Idun', body: 'The service takes you to Idun to sign in. You’ll come back to it when you’ve finished.', detail: 'The service needs a registered Idun integration' },
-    { title: 'Sign in to your account', body: 'You show that you control your Idun account. This step doesn’t check your legal identity.', detail: 'Demo only · No password or email needed' },
-    { title: 'Verify your identity if needed', body: 'Some services may need identity evidence from a supported wallet. That’s a separate step from signing in.', detail: 'Illustrated step · The real AltID flow still needs testing' },
-    { title: 'Check what you’re sharing', body: 'This example shares a pairwise account identifier. Verification is a separate permission; connecting other identities would be another choice.', detail: 'Example permission · Account identifier' },
-    { title: 'Return to the service', body: 'The service gets the information you’ve allowed and signs you in. Your posts, contacts and activity aren’t automatically shared with other services.', detail: 'End of demo · Nothing has been shared' }
+    { title: 'Open a participating service', body: 'A community or publication offers Continue with Idun.', detail: 'Example only · No service is connected' },
+    { title: 'Choose Continue with Idun', body: 'You’re taken to Idun to sign in, then returned to the service.', detail: 'The service needs a registered Idun integration' },
+    { title: 'Sign in to your account', body: 'Sign in to your account. Identity verification is a separate step.', detail: 'Demo only · No password or email needed' },
+    { title: 'Verify your identity if needed', body: 'Some services may ask for an identity check using a supported wallet.', detail: 'Illustrated step · The real AltID flow still needs testing' },
+    { title: 'Check what you’re sharing', body: 'This example shares a pairwise account identifier. Sharing verification results needs separate permission. Account association is planned.', detail: 'Example permission · Account identifier' },
+    { title: 'Return to the service', body: 'The service signs you in with the information you allowed. Posts and contacts aren’t automatically shared with other services.', detail: 'End of demo · Nothing has been shared' }
   ]
 </script>
 
@@ -32,7 +32,7 @@
       <button type="button" onclick={() => changeStep(step === steps.length - 1 ? 0 : step + 1)}>{step === steps.length - 1 ? 'Start again' : 'Next step'}</button>
     </nav>
   {/if}
-  <footer>This demo doesn’t ask for personal information, share data or sign you in.</footer>
+  <footer>This is a demo. It doesn’t sign you in or share personal information.</footer>
 </section>
 
 <style>

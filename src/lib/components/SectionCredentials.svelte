@@ -4,8 +4,8 @@
 
 <div class="credentials">
 	<p class="intro">
-		Idun defines a vocabulary of verifiable credentials for social trust. All credentials use W3C
-		Verifiable Credentials Data Model v2.0 with SD-JWT for selective disclosure.
+		These proposed credential types use W3C Verifiable Credentials v2.0 and SD-JWT. They are
+		design notes, not credentials issued by the current service.
 	</p>
 
 	{#each credentials as cred}

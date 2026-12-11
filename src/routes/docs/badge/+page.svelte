@@ -60,7 +60,7 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000)
       message = 'SVG prepared for download'
     } catch {
-      message = 'The SVG couldn’t be downloaded. Please try again.'
+      message = 'The SVG couldn’t be downloaded. Try again.'
     } finally {
       downloading = false
     }
@@ -71,7 +71,7 @@
 
 <header>
   <h1>Continue with Idun badge</h1>
-  <p>Make the badge fit your site, then copy the HTML or download an SVG.</p>
+  <p>Choose a size, colour and corner radius. Copy HTML or download an SVG.</p>
 </header>
 
 <section class="builder" aria-label="Badge builder">
@@ -103,7 +103,7 @@
 
 <section class="exports" aria-labelledby="use-badge">
   <h2 id="use-badge">Use your badge</h2>
-  <p>Replace <code>/sign-in</code> in the HTML with the address that starts Idun sign-in on your site. The badge provides the appearance; your site still needs an Idun integration.</p>
+  <p>Replace <code>/sign-in</code> in the HTML with the address that starts Idun sign-in on your site. Your site needs an Idun integration for the link to work.</p>
   <nav aria-label="Badge exports">
     <button type="button" onclick={copyMarkup}>Copy HTML</button>
     <button type="button" onclick={downloadSvg} disabled={downloading}>{downloading ? 'Preparing SVG…' : 'Download SVG'}</button>
