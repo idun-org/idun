@@ -24,6 +24,15 @@ try:
         healthy = response.status == 200
 except Exception:
     pass
+checks_passed = False
+try:
+    checks_passed = True
+    for unit in ['idun-pds-backup.service', 'idun-pds-monitor.service']:
+        output = subprocess.check_output(['systemctl', 'show', unit, '-p', 'LoadState', '-p', 'Result', '-p', 'ExecMainStatus'], text=True, timeout=5)
+        fields = dict(line.split('=', 1) for line in output.splitlines())
+        checks_passed = checks_passed and fields.get('LoadState') == 'loaded' and fields.get('Result') == 'success' and fields.get('ExecMainStatus') == '0'
+except Exception:
+    checks_passed = False
 expires = None
 try:
     with socket.create_connection(('pds.idun.org', 443), timeout=5) as raw:
@@ -38,6 +47,7 @@ snapshot = {
     'version': 1,
     'generatedAt': datetime.datetime.now(datetime.timezone.utc).isoformat(),
     'healthy': healthy,
+    'checksPassed': checks_passed,
     'backup': {'createdAt': iso(archive.stat().st_mtime), 'verifiedAt': iso(backup['verified_at'])},
     'storage': {'bucket': backup['bucket'], 'region': 'fsn1', 'bytes': size['bytes'], 'objects': size['count_including_old_versions'], 'checkedAt': iso(size['checked_at'])},
     'disk': {'usedPercent': round((1 - disk.f_bavail / disk.f_blocks) * 100, 1)},

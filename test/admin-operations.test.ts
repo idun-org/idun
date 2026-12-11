@@ -9,7 +9,7 @@ describe('Bounded private PDS monitoring feed', () => {
   let folder = ''
   let key = ''
   const password = 'Synthetic-status-password-' + 'x'.repeat(32)
-  const snapshot = () => ({ version: 1, generatedAt: new Date().toISOString(), healthy: true, backup: { createdAt: new Date().toISOString(), verifiedAt: new Date().toISOString() }, storage: { bucket: 'pds-storage', region: 'fsn1', bytes: 45330, objects: 2, checkedAt: new Date().toISOString() }, disk: { usedPercent: 8.5 }, tls: { expiresAt: new Date(Date.now() + 60 * 86400000).toISOString() }, alertsConfigured: true })
+  const snapshot = () => ({ version: 1, generatedAt: new Date().toISOString(), healthy: true, checksPassed: true, backup: { createdAt: new Date().toISOString(), verifiedAt: new Date().toISOString() }, storage: { bucket: 'pds-storage', region: 'fsn1', bytes: 45330, objects: 2, checkedAt: new Date().toISOString() }, disk: { usedPercent: 8.5 }, tls: { expiresAt: new Date(Date.now() + 60 * 86400000).toISOString() }, alertsConfigured: true })
   const config = () => readConfig({ IDUN_PDS_STATUS_TOKEN_FILE: key })
   const transport = (value: unknown) => Object.assign(async (_url: unknown, init?: RequestInit) => {
     expect(init?.redirect).toBe('error')
@@ -34,6 +34,7 @@ describe('Bounded private PDS monitoring feed', () => {
     expect(result.state).toBe('stale')
   })
   test('backup age, TLS expiry and storage thresholds need attention', async () => {
+    expect((await operationsStatus(config(), transport({ ...snapshot(), checksPassed: false }))).state).toBe('attention')
     const old = snapshot()
     old.backup.verifiedAt = new Date(Date.now() - 27 * 3600000).toISOString()
     expect((await operationsStatus(config(), transport(old))).state).toBe('attention')

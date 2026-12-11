@@ -28,7 +28,9 @@
     "config:atproto": "bun scripts/create-atproto-key.ts",
     "verification:cleanup": "bun run scripts/cleanup.ts",
     "build:image": "bash scripts/build-image.sh",
-    "build:libraries": "bun run --cwd packages/eudi-verifier build && bun run --cwd packages/altid build && bun run --cwd packages/relying-party build"
+    "build:libraries": "bun run --cwd packages/eudi-verifier build && bun run --cwd packages/altid build && bun run --cwd packages/relying-party build",
+    "build:deploy": "bun run build && bun scripts/prepare-runtime.ts",
+    "deploy:release": "bun scripts/release.ts"
   },
   "devDependencies": {
     "@sveltejs/adapter-bun": "^1.0.3",
@@ -68,6 +70,7 @@
     "@better-auth/oauth-provider@1.7.30": "patches/@better-auth%2Foauth-provider@1.7.30.patch"
   },
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "apps/*"
   ]
 }

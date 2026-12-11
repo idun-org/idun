@@ -39,6 +39,13 @@
         "vite": "^8.4.2",
       },
     },
+    "apps/idun": {
+      "name": "@idun/deployment",
+      "version": "0.1.0",
+      "devDependencies": {
+        "@sveltejs/kit": "^3.5.2",
+      },
+    },
     "packages/altid": {
       "name": "@idun/altid",
       "version": "0.1.0",
@@ -228,6 +235,8 @@
     "@fontsource/lilex": ["@fontsource/lilex@5.2.1", "", {}, "sha512-KnfU2zYPB8JWvxbB4SOn3dR3vivBGVPUGHvOIi176b8Uus4iOL2lbF6lrKf8BZlNSM/qeAxYmaMmqnhwZ/KMzQ=="],
 
     "@idun/altid": ["@idun/altid@workspace:packages/altid"],
+
+    "@idun/deployment": ["@idun/deployment@workspace:apps/idun"],
 
     "@idun/eudi-verifier": ["@idun/eudi-verifier@workspace:packages/eudi-verifier"],
 

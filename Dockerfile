@@ -4,6 +4,7 @@ WORKDIR /workspace/idun
 COPY package.json bun.lock bunfig.toml ./
 COPY patches ./patches
 COPY packages ./packages
+COPY apps ./apps
 # Install after source/config copy because prepare invokes svelte-kit sync.
 COPY src ./src
 COPY static ./static

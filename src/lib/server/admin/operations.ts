@@ -5,6 +5,7 @@ export type PdsSnapshot = {
   version: 1
   generatedAt: string
   healthy: boolean
+  checksPassed: boolean
   backup: { createdAt: string, verifiedAt: string }
   storage: { bucket: string, region: string, bytes: number, objects: number, checkedAt: string }
   disk: { usedPercent: number }
@@ -42,19 +43,19 @@ export async function operationsStatus(config: IdunConfig, transport: typeof fet
     for (const chunk of chunks) { bytes.set(chunk, offset)
       offset += chunk.length }
     const value = JSON.parse(new TextDecoder().decode(bytes))
-    if (value.version !== 1 || !past(value.generatedAt) || typeof value.healthy !== 'boolean' || typeof value.alertsConfigured !== 'boolean' ||
+    if (value.version !== 1 || !past(value.generatedAt) || typeof value.healthy !== 'boolean' || typeof value.checksPassed !== 'boolean' || typeof value.alertsConfigured !== 'boolean' ||
       !past(value.backup?.createdAt) || !past(value.backup?.verifiedAt) || !past(value.storage?.checkedAt) || (value.tls?.expiresAt !== null && !date(value.tls?.expiresAt)) ||
       !number(value.storage?.bytes, Number.MAX_SAFE_INTEGER) || !Number.isSafeInteger(value.storage?.objects) || value.storage.objects < 0 ||
       !number(value.disk?.usedPercent, 100) || typeof value.storage?.bucket !== 'string' || !/^[a-z0-9-]{3,63}$/.test(value.storage.bucket) ||
       !['fsn1', 'hel1', 'nbg1'].includes(value.storage.region)) throw new Error()
     // Explicit allowlist: an upstream status file can never add secrets to HTML.
-    const snapshot: PdsSnapshot = { version: 1, generatedAt: value.generatedAt, healthy: value.healthy,
+    const snapshot: PdsSnapshot = { version: 1, generatedAt: value.generatedAt, healthy: value.healthy, checksPassed: value.checksPassed,
       backup: { createdAt: value.backup.createdAt, verifiedAt: value.backup.verifiedAt },
       storage: { bucket: value.storage.bucket, region: value.storage.region, bytes: value.storage.bytes, objects: value.storage.objects, checkedAt: value.storage.checkedAt },
       disk: { usedPercent: value.disk.usedPercent }, tls: { expiresAt: value.tls.expiresAt }, alertsConfigured: value.alertsConfigured }
     const age = (value: string) => Date.now() - Date.parse(value)
     if (age(snapshot.generatedAt) > 15 * 60000) return { state: 'stale', snapshot }
-    const healthy = snapshot.healthy && snapshot.alertsConfigured && age(snapshot.backup.createdAt) <= 26 * 3600000 && age(snapshot.backup.verifiedAt) <= 26 * 3600000 &&
+    const healthy = snapshot.healthy && snapshot.checksPassed && snapshot.alertsConfigured && age(snapshot.backup.createdAt) <= 26 * 3600000 && age(snapshot.backup.verifiedAt) <= 26 * 3600000 &&
       age(snapshot.storage.checkedAt) <= 2 * 3600000 && snapshot.disk.usedPercent < 80 && snapshot.storage.bytes < 800000000000 && snapshot.tls.expiresAt !== null && Date.parse(snapshot.tls.expiresAt) - Date.now() >= 14 * 86400000
     return { state: healthy ? 'ok' : 'attention', snapshot }
   } catch { return { state: 'unavailable', snapshot: null } }

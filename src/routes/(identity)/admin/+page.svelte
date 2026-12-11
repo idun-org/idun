@@ -30,6 +30,7 @@
   {#if data.operations.state === 'attention'}<p role="alert">{t('A PDS check needs attention. Inspect the readings below and the operational alert email.', 'En PDS-kontrol kræver opmærksomhed. Se målingerne nedenfor og driftsmailen.')}</p>{/if}
   {#if snapshot}
     <dl>
+      <dt>{t('Scheduled checks', 'Planlagte kontroller')}</dt><dd>{snapshot.checksPassed ? t('Passed', 'Bestået') : t('Needs attention', 'Kræver opmærksomhed')}</dd>
       <dt>{t('PDS responding', 'PDS svarer')}</dt><dd>{snapshot.healthy ? t('Yes', 'Ja') : t('No', 'Nej')}</dd>
       <dt>{t('Latest consistent backup', 'Seneste konsistente backup')}</dt><dd><time datetime={snapshot.backup.createdAt}>{adminDate(snapshot.backup.createdAt, data.lang)}</time></dd>
       <dt>{t('Off-server copy verified', 'Ekstern kopi verificeret')}</dt><dd><time datetime={snapshot.backup.verifiedAt}>{adminDate(snapshot.backup.verifiedAt, data.lang)}</time></dd>

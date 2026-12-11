@@ -1,0 +1,77 @@
+{
+  "checkedAt": "2026-12-11T11:48:16.732097+00:00",
+  "automatedTests": {
+    "bun": 59,
+    "nodeOAuthSdk": 8,
+    "failed": 0
+  },
+  "typeCheck": {
+    "errors": 0,
+    "warnings": 0
+  },
+  "productionBuild": "Baseline and vendored build passed; final telemetry-only correction typechecked and tested, release build owned by deployment workflow.",
+  "migrationTest": "isolated PostgreSQL only",
+  "builtHttpChecks": {
+    "adminPages200": true,
+    "privateHeaders": true,
+    "ordinaryOwner403": true,
+    "rawAdminApi404": true,
+    "wrongAndNullOrigin403": true,
+    "confirmationRequired400": true,
+    "settingsSavedAndRegistrationRestored": true
+  },
+  "nativeBrowserChecks": {
+    "signIn": true,
+    "overviewDesktop": true,
+    "overview390Css": true,
+    "syntheticAccountSuspension": true,
+    "syntheticAccountRestoration": true,
+    "fullFinalStateCoverage": false
+  },
+  "finishReviewDisposition": "fix",
+  "remainingReviewItem": "Exact final revision and focused interaction-state captures remain pending because native browser automation was intermittent; functional HTTP and native suspension/restoration checks passed.",
+  "pdsFeed": {
+    "installed": true,
+    "authenticatedStatusVerified": true,
+    "anonymousAndWrongPasswordDenied": true,
+    "noStore": true,
+    "publicHealthOAuthAndAdminBlockingPreserved": true,
+    "pdsStatusSecretValueAbsentFromTrackedSource": true,
+    "actualScheduledJobResultsIncluded": true,
+    "jobAwareLiveReaderVerified": true
+  },
+  "liveIdunDeploymentPerformedByThisChat": false,
+  "realAdministratorGranted": false,
+  "sourceSha256": {
+    "src/lib/server/admin/access.ts": "ecbd347101e89cdc4d63149e509142f11d384a83eaa56b21dafc61883f5efab1",
+    "src/lib/server/admin/bootstrap.ts": "1d9b8ae0e63b0cab120401d378b45d4f18f7a9d9673226deb7d03b7b23500106",
+    "src/lib/server/admin/http.ts": "cccea30ebbb8496f2cd1b25aa7ad4ae029f0fc47ac6539e7f18d18931c3b5ab2",
+    "src/lib/server/admin/operations.ts": "f8bd394b48bc967ca4820271b2465550ac03962c0514b6966c14b8e0d518e0e2",
+    "src/lib/server/admin/plugin.ts": "8723c881ac47b72f96f2464902ae1ba47a5e9cc22f73e037376a45bb6952ef6a",
+    "src/lib/server/admin/registration.ts": "34ca523872dbc2ba534706c42b8b985c45ff1ce3ec443ff430abe8417297a934",
+    "src/lib/server/admin/service.ts": "fe5f35959d249737275b7ee6f651b61e66819ce63526b2eecabeac37710b17ef",
+    "src/routes/(identity)/admin/+layout.svelte": "72b0bfa597cfce8b205fbb432cb50579ee44dc8bffca7b832998ed49d632ed8a",
+    "src/routes/(identity)/admin/+page.svelte": "5c66bb91cdd6c9e239ef3347253a5cbeb9f6ae3f199166d1ea9e8ca1dcfffae1",
+    "src/routes/(identity)/admin/applications/+page.svelte": "eda6f54c7a61eef8dfdd6a9ae0c562ed806cbea4ac0a94103878e5dee6ef988f",
+    "src/routes/(identity)/admin/settings/+page.svelte": "2b4b7dbd389782d0940604bd1d11b77c2f095d92c67797adcfa04d85d1537da1",
+    "src/routes/(identity)/admin/users/+page.svelte": "7fc392f1d907141adbb8d7a47c7761a6761d20bf5ab51db88cd518783e5f1033",
+    "src/routes/(identity)/admin/users/[id]/+page.svelte": "84c6dd96c8beb5d2f1e4beedce444c5a7be49cfe3a1fddea2971dcaaa77ffab9",
+    "src/routes/(identity)/admin/+layout.server.ts": "f8c431ed481e83326ab983089d9aaf7073a6c81748505724de50311c8e5d05b6",
+    "src/routes/(identity)/admin/+page.server.ts": "e4381a6cb5bcc0deb59dbc08178be2beb58ae8d674d8cc700133b0d927efeb68",
+    "src/routes/(identity)/admin/applications/+page.server.ts": "9e6fb21996dc1a052d5b404655f54b291b741b5fb7f36221613e45cc16d1a80f",
+    "src/routes/(identity)/admin/settings/+page.server.ts": "dbcdd777653c7c7ad5e7be30f1a11276ea98bb7cc55c7d24460d265b1390e6d8",
+    "src/routes/(identity)/admin/users/+page.server.ts": "277d4457e22cbd934b18764793c7a34f964bc00524d45ea4eb235a01ffef07ac",
+    "src/routes/(identity)/admin/users/[id]/+page.server.ts": "5ce0a21950da088396c3b4aa7537c7e782ea6bff354a0058c6419ea35fabcad0",
+    "src/lib/server/auth-core.ts": "82533b4b86b0f61d043ee0121082e82a903a44a0ee3a6310c1e253e3a821cc93",
+    "src/lib/server/db/auth.schema.ts": "dffde6a5c37d77739357b1695f93206edfcefb75adcd3bf7de83cd674202dd2b",
+    "src/lib/server/db/schema.ts": "d1f373b3b916725095169677cb4f28f3192e7aceba6dd62c1968ed6e739da8ce",
+    "scripts/grant-admin.ts": "67c2596e28a19de5ff140b3b36c95db40a49807f8993f1ad3a6f6c43c0a97da4",
+    "scripts/operations/publish-pds-status.py": "0c4c60d95c5a18b247ea980b9e97da8f323a2224dd07ee2ac1cd5d296a01983c",
+    "drizzle/0005_dark_karnak.sql": "9746914178043463606038076feee5cf0f693e8f41de61f4b614d40917533a16"
+  },
+  "targetedFinalMonitoringTests": {
+    "passed": 6,
+    "failed": 0,
+    "includesScheduledJobFailure": true
+  }
+}

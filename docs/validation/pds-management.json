@@ -1,13 +1,13 @@
 {
-  "recordedAt": "2026-12-11T11:30:50.964730+00:00",
+  "recordedAt": "2026-12-11T11:59:45.014724+00:00",
   "scope": "private persona and AT identity inventory, invite-based PDS provisioning, and integrated OAuth control proof",
   "environment": "isolated local PostgreSQL, synthetic loopback services and network-isolated upstream PDS container",
   "checks": {
     "bunIntegrationTests": {
-      "passed": 58,
+      "passed": 59,
       "failed": 0,
-      "files": 9,
-      "assertions": 817
+      "files": 10,
+      "assertions": 832
     },
     "nodeOAuthSdkTests": {
       "passed": 8,
@@ -109,5 +109,37 @@
   "provisioningEnabledByDefault": false,
   "deployed": false,
   "genuineWalletExchangeCompleted": false,
-  "liveInlaggBankIdChanged": false
+  "liveInlaggBankIdChanged": false,
+  "gitDeployment": {
+    "commit": "3dc5e601f39863b0c76dc2ea6c32fb395fca84b8",
+    "push": "succeeded",
+    "webhookHttpStatus": 200,
+    "build": "failed before startup: root template installs before copying workspaces",
+    "previousLiveCommit": "6bb39c4",
+    "productionConfigurationChangesApplied": false
+  },
+  "preparedRisvedFix": {
+    "appDirectory": "apps/idun",
+    "runtime": "Bun 1.4.3",
+    "buildCommand": "bun run build",
+    "startCommand": "bun run start",
+    "releaseCommand": "bun run release",
+    "image": "idun:risved-20261211-4",
+    "imageId": "sha256:193971f57640ee8c624841335156f32a5e01aad463671e6b7cc569258fdedddf",
+    "generatedWorkspaceFlow": "passed with official Node22 builder in place of the local-only Risved warm builder",
+    "pinnedNodeVersion": "24.22.0",
+    "officialNodeArchiveChecksumVerified": true,
+    "privateFileConfiguration": "passed",
+    "privateFilesUid": 1000,
+    "privateFilesMode": "0600",
+    "releaseMigrations": "passed on isolated PostgreSQL",
+    "applicationUid": 1000,
+    "health": 200,
+    "signIn": 200,
+    "oidcMetadata": 200,
+    "publicAtprotoJwks": 200,
+    "anonymousInventory": 303,
+    "livePdsRequests": 0,
+    "requiresApproval": "production settings, private PostgreSQL attachment and transfer of prepared runtime files"
+  }
 }

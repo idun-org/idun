@@ -6,6 +6,7 @@ export const variables = defineEnvVars({
   DATABASE_URL: optional,
   BETTER_AUTH_SECRET: optional,
   IDUN_PAIRWISE_SECRET: optional,
+  IDUN_RUNTIME_CONFIG_FILE: optional,
   IDUN_RELEASE_IDENTITY_CLAIMS: optional,
   IDUN_ENABLE_PRODUCTION_VERIFICATION: optional,
   IDUN_PDS_ENABLED: optional,

@@ -1,0 +1,15 @@
+{
+  "name": "@idun/deployment",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "cd ../.. && bun run build:deploy",
+    "start": "cd ../.. && bun scripts/start.ts",
+    "release": "cd ../.. && bun run deploy:release",
+    "cleanup": "cd ../.. && bun run verification:cleanup"
+  },
+  "devDependencies": {
+    "@sveltejs/kit": "^3.5.2"
+  }
+}

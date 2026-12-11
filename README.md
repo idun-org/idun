@@ -154,6 +154,8 @@ These are **Idun-issued statements about a validated presentation**, not the ori
 
 ## Security and Risved deployment
 
+For the existing Git-triggered project on `deploy.vionio.com`, use the prepared [Risved workspace deployment guide](docs/risved-deployment.md). It covers the selected app folder, persistent private configuration, database attachment and release command.
+
 The Dockerfile builds the in-repository Bun workspaces and exposes the standalone server on port 3000. Build a source-only image from the Idun checkout:
 
 ```sh
@@ -192,7 +194,7 @@ IDUN_WRITE_VALIDATION_EVIDENCE=true IDUN_TEST_DATABASE_URL=postgres://<test-user
 
 ## Validation and remaining work
 
-Current release validation passed 58 Bun integration tests and 8 Node OAuth SDK tests, type checking and the production build. A separate network-isolated test of the pinned upstream PDS created two independent DID/repository identities and confirmed temporary-session revocation. Private management received focused Safari checks; the reopened password-mismatch form has HTTP/source evidence but still needs a visual capture. Provisioning is disabled by default, and live OAuth/migration acceptance remains outstanding. See [PDS management](docs/pds-management.md) and [sanitized evidence](docs/validation/pds-management.json).
+Current release validation passed 59 Bun integration tests and 8 Node OAuth SDK tests, type checking and the production build. A separate network-isolated test of the pinned upstream PDS created two independent DID/repository identities and confirmed temporary-session revocation. Private management received focused Safari checks; the reopened password-mismatch form has HTTP/source evidence but still needs a visual capture. Provisioning is disabled by default, and live OAuth/migration acceptance remains outstanding. See [PDS management](docs/pds-management.md) and [sanitized evidence](docs/validation/pds-management.json).
 
 Current identity-separation validation: 29 integration tests, type checking and the production build passed. The privacy fixture uses one private owner, two personas, two callback sectors, native pairwise subjects and actual signing-key rotation; the browser persona broker is not implemented. Previous backend validation also passed 30 AltID tests and 28 EUDI tests. Idun and Vionio type checks passed; Indlæg retains three pre-existing newsletter-page type errors and four existing warnings. A built-server smoke check passed real delivery to a local SMTP test mailbox, email confirmation, authenticated account/verification SSR, Danish copy and safely disabled unconfigured AltID. The Docker image also built and ran as non-root UID 1000, with PostgreSQL-backed `/api/health` returning 200 and OpenSSL 3/operator-module loading verified. The UI follow-up completed focused Safari checks at 320, 390 and 1024 CSS-pixel viewport widths, including password/email-link sign-in, recovery email delivery, synthetic verification states, consent and native application disconnection. The disconnected opaque access token was rejected by UserInfo. These are local synthetic tests, not real-phone wallet acceptance or a full accessibility audit. See [Identity UI flows](docs/identity-ui-flows.md) and [sanitized UI validation](docs/validation/ui-flows.json).
 
