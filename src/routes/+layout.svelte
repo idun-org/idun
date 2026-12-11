@@ -3,13 +3,14 @@
 	import { page } from '$app/state'
 	import IdunIcon from '#lib/components/IdunIcon.svelte'
 	import IdunOutline from '#lib/components/IdunOutline.svelte'
+	import ExperienceLink from '#lib/components/ExperienceLink.svelte'
 	import { editorialPages } from '#lib/content/pages.js'
 	const primary = ['project', 'principles', 'technology', 'supporters'] as const
 	const earlyNotes = ['/stack', '/flow', '/credentials', '/resilience', '/standards', '/open']
 	let identity = $derived(page.route.id?.includes('(identity)'))
 	let legacy = $derived(earlyNotes.includes(page.url.pathname))
 
-	let { children } = $props()
+	let { children, data } = $props()
 </script>
 
 <svelte:head>
@@ -33,10 +34,10 @@
   <header class="masthead">
     <a href="/" aria-label="Idun home"><span><IdunIcon size="1.5rem" /></span><span>Idun</span></a>
     <nav aria-label="Main navigation">{#each primary as slug}<a href={`/${slug}`} aria-current={page.url.pathname === `/${slug}` ? 'page' : undefined}>{slug === 'supporters' ? 'Supporters' : editorialPages[slug].label}</a>{/each}<a href="/docs" aria-current={page.url.pathname.startsWith('/docs') ? 'page' : undefined}>Docs</a></nav>
-    <a href="/sign-in">Sign in</a>
+    <ExperienceLink experience={data.experience} />
   </header>
 {/if}
-<main id="main-content" tabindex="-1" data-public={!identity || undefined} data-identity={identity || undefined} data-legacy={legacy || undefined}>
+<main id="main-content" tabindex="-1" data-public={!identity || undefined} data-identity={identity || undefined} data-signed-in={identity && data.experience.signedIn || undefined} data-legacy={legacy || undefined}>
   {#if legacy}<aside class="early-note"><a href="/technology">Technology</a> / Early design notes<p>These are early ideas for how Idun could work, including credentials and account recovery. Some haven’t been built. <a href="/technology">See what works today.</a></p></aside>{/if}
 	{@render children()}
 </main>
@@ -176,6 +177,7 @@
 	main[data-identity] ~ footer {
 		max-inline-size: 36rem;
 	}
+	main[data-identity][data-signed-in] ~ footer > p { font-family: var(--body-font); }
 
   .masthead { display: flex; align-items: center; gap: 2rem; margin-inline: auto; padding-block: 1.5rem; font-size: 0.875rem; }
   .masthead > a:first-child { display: flex; align-items: center; gap: 0.5rem; padding-inline-end: 0.5rem; border-radius: 0.5rem; font-family: var(--interface-font); font-size: 1.25rem; font-weight: 500; text-decoration: none; }
@@ -185,7 +187,7 @@
   .masthead nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; margin-inline-start: auto; }
   .masthead nav a { text-decoration: none; }
   .masthead a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
-  .masthead a[aria-current], .masthead nav a:hover, .masthead > a:last-child:hover { text-decoration: underline; text-underline-offset: 0.35em; }
+  .masthead a[aria-current], .masthead nav a:hover { text-decoration: underline; text-underline-offset: 0.35em; }
   .skip-link { position: fixed; inset-block-start: 0.75rem; inset-inline-start: 1rem; z-index: 20; transform: translateY(-200%); padding: 0.75rem; background: var(--text); color: var(--bg); }
   .skip-link:focus { transform: none; }
   .early-note { font-size: 0.875rem; padding-block: 1rem; margin-block-end: 2.5rem; border-block-end: 1px solid var(--border); }
@@ -198,7 +200,7 @@
   footer nav { display: grid; grid-template-columns: 1fr 1fr; gap: 0.25rem 1.5rem; align-content: start; }
   footer nav a { padding-block: 0.5rem; text-decoration: none; }
   footer nav a:hover { text-decoration: underline; }
-  @media (max-width: 52rem) { .masthead { flex-wrap: wrap; gap: 0.5rem 1.5rem; } .masthead > a:last-child { margin-inline-start: auto; } .masthead nav { order: 3; inline-size: 100%; margin-inline-start: 0; gap: 0.25rem 1.5rem; } }
+  @media (max-width: 52rem) { .masthead { flex-wrap: wrap; gap: 0.5rem 1.5rem; } .masthead > :global(a:last-child) { margin-inline-start: auto; } .masthead nav { order: 3; inline-size: 100%; margin-inline-start: 0; gap: 0.25rem 1.5rem; } }
   @media (max-width: 42rem) { main[data-public], .masthead, main[data-public] ~ section, main[data-public] ~ footer { inline-size: calc(100% - 2.5rem); } main[data-public] ~ footer { grid-template-columns: 1fr; } }
 	footer p {
 		margin: 0;

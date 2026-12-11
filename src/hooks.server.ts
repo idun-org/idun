@@ -5,14 +5,22 @@ export const handle: Handle = async ({ event, resolve }) => {
   const path = event.url.pathname
   const sensitive = /^\/(api|admin(?:\/|$)|sign-in|create-account|consent|account|verify|auth\/|idun-test)/.test(path)
   let response: Response
+  event.locals.user = null
+  event.locals.session = null
   try {
     if (path.startsWith('/api/auth/')) {
       response = runtime ? await runtime.auth.handler(event.request) : new Response('Authentication is not configured', { status: 503 })
     } else {
-      if (runtime && sensitive) {
-        const session = await runtime.auth.api.getSession({ headers: event.request.headers })
-        event.locals.user = session?.user ?? null
-        event.locals.session = session?.session ?? null
+      if (runtime) {
+        try {
+          const session = await runtime.auth.api.getSession({ headers: event.request.headers })
+          event.locals.user = session?.user ?? null
+          event.locals.session = session?.session ?? null
+        } catch (issue) {
+          // Public reading remains available if a session cannot be resolved.
+          // Protected routes retain their existing fail-closed behaviour.
+          if (sensitive) throw issue
+        }
       }
       response = await resolve(event)
     }

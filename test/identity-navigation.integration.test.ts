@@ -9,6 +9,7 @@ import { readConfig } from '../src/lib/server/config'
 import { signedOAuthQuery } from '../src/lib/server/oauth-query'
 import { identityPath } from '../src/lib/identity-ui'
 import * as schema from '../src/lib/server/db/schema'
+import { load as loadShell } from '../src/routes/+layout.server'
 
 const databaseUrl = process.env.IDUN_TEST_DATABASE_URL
 const suite = databaseUrl ? describe : describe.skip
@@ -66,6 +67,25 @@ suite('identity navigation with real signed Better Auth requests', () => {
     const tampered = new URL(identityPath('/sign-in', signed, 'da'), origin)
     tampered.searchParams.set('redirect_uri', 'https://attacker.example/callback')
     await expect(signedOAuthQuery(tampered, auth)).rejects.toThrow()
+  })
+  test('website switching uses a real session without disclosing the private account in shared layout data', async () => {
+    const session = await auth.api.getSession({ headers: new Headers({ Cookie: cookie }) })
+    expect(session?.user.id).toBe(userId)
+    const shell = async (path: string, value: typeof session) => {
+      const headers: Record<string, string> = {}
+      const data = await loadShell({ locals: { user: value?.user ?? null, session: value?.session ?? null }, url: new URL(path, origin), setHeaders: (value: Record<string, string>) => Object.assign(headers, value) } as never)
+      expect(headers['cache-control']).toBe('private, no-store')
+      expect(JSON.stringify(data)).not.toContain(userId)
+      expect(JSON.stringify(data)).not.toContain(email)
+      expect(Object.keys(data!)).toEqual(['experience'])
+      return data
+    }
+    expect(await shell('/', session)).toEqual({ experience: { signedIn: true, href: '/account' } })
+    expect(await shell('/technology', session)).toEqual({ experience: { signedIn: true, href: '/account' } })
+    expect(await shell('/account/identities?lang=da', session)).toEqual({ experience: { signedIn: true, href: '/' } })
+    expect(await shell('/admin/users', session)).toEqual({ experience: { signedIn: true, href: '/' } })
+    const anonymous = await auth.api.getSession({ headers: new Headers() })
+    expect(await shell('/', anonymous)).toEqual({ experience: { signedIn: false, href: '/sign-in' } })
   })
   test('magic-link success and consumed-link error both retain the signed application request', async () => {
     const resume = new URL(identityPath('/auth/resume', signed, 'da'), origin).href

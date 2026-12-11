@@ -20,7 +20,7 @@
   <footer><a href={identityPath('/account', '', data.lang)}>{t('Your account', 'Din konto')}</a><small>{t('Times shown in Copenhagen time.', 'Tidspunkter vises i københavnsk tid.')}</small></footer>
 </section>
 <style>
-  .admin { min-inline-size: 0; font-family: var(--interface-font); }
+  .admin { min-inline-size: 0; font-family: var(--body-font); }
   nav { display: flex; flex-wrap: wrap; column-gap: 1.5rem; border-block-end: 1px solid var(--border); margin-block-end: 2rem; }
   nav a { min-block-size: 3rem; padding-block: 0.5rem; text-decoration: none; }
   nav a[aria-current], nav a:hover { text-decoration: underline; text-underline-offset: 0.5rem; }
@@ -45,7 +45,7 @@
   .admin :global(button) { inline-size: fit-content; max-inline-size: 100%; }
   .admin :global([role='status']) { padding-block: 1rem; border-block: 1px solid var(--border); }
   .admin :global(time) { font-variant-numeric: tabular-nums; }
-  .admin :global(code) { font: inherit; overflow-wrap: anywhere; }
+  .admin :global(code) { font-family: var(--interface-font); overflow-wrap: anywhere; }
   @media (max-width: 32rem) {
     nav { column-gap: 1rem; font-size: 0.875rem; }
     .admin :global(dl) { grid-template-columns: minmax(0, 1fr); }
