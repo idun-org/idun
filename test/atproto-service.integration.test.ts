@@ -75,6 +75,23 @@ suite('private AT Protocol ownership and one-use OAuth transactions', () => {
     await expect(service.begin({ ownerId: principals[0]!, sessionId: actor.sessionId }, 'alice.bsky.social', personaId)).rejects.toThrow()
     expect(await service.list(other)).toEqual([])
   })
+  test('metadata retries transient failures and caches the successful result', async () => {
+    const result = { metadata: { client_id: 'https://idun.test/.well-known/atproto-client-metadata.json' }, jwks: { keys: [] } }
+    let calls = 0
+    const metadataWorker: OAuthWorker = async request => {
+      if (request.action !== 'metadata') throw new Error('Unexpected worker action')
+      if (++calls === 1) throw new Error('Account connection is busy')
+      return result
+    }
+    const metadataService = socialService(db, config, metadataWorker)
+    const failed = metadataService.metadata()
+    expect(metadataService.metadata()).toBe(failed)
+    await expect(failed).rejects.toThrow('busy')
+    const loaded = metadataService.metadata()
+    await expect(loaded).resolves.toEqual(result)
+    expect(metadataService.metadata()).toBe(loaded)
+    expect(calls).toBe(2)
+  })
   test('another owner or another session cannot consume a pending callback', async () => {
     const url = await service.begin(actor, 'alice.bsky.social', personaId)
     await expect(service.complete(other, params(url))).rejects.toThrow()
