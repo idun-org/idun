@@ -31,8 +31,13 @@ export function socialService(db: PostgresJsDatabase<typeof schema>, config: Idu
     enabled,
     metadata() {
       if (!enabled) throw new Error('Account connections are not enabled')
-      metadata ??= worker({ ...base, action: 'metadata' }) as Promise<MetadataResult>
-      return metadata
+      if (metadata) return metadata
+      const pending = worker({ ...base, action: 'metadata' }) as Promise<MetadataResult>
+      metadata = pending
+      void pending.catch(() => {
+        if (metadata === pending) metadata = undefined
+      })
+      return pending
     },
     async personas(context: Context) {
       await requireOwner(context)
