@@ -19,19 +19,25 @@ const provider = storage ? createAltIdProvider(env, config, storage.stores, stor
 export async function startVerification(userId: string, sessionId: string, userAgent: string, resumeQuery: string) {
   if (!db || !provider || !verificationAvailable) throw new Error('AltID is not configured')
   const id = randomUUID()
-  await db.transaction(async (tx) => {
-    // Serialize starts for this auth session; limit creates even if wallet setup fails.
+  const cancelledIds = await db.transaction(async (tx) => {
+    // Serialize admission across every auth session for this account; limit creates even if wallet setup fails.
+    await tx.execute(sql`SELECT id FROM "user" WHERE id = ${userId} FOR UPDATE`)
     await tx.execute(sql`SELECT id FROM session WHERE id = ${sessionId} FOR UPDATE`)
-    const recent = await tx.select({ id: verificationTransaction.id }).from(verificationTransaction).where(and(eq(verificationTransaction.sessionId, sessionId), gt(verificationTransaction.createdAt, new Date(Date.now() - 60000))))
+    const recent = await tx.select({ id: verificationTransaction.id }).from(verificationTransaction).where(and(eq(verificationTransaction.userId, userId), gt(verificationTransaction.createdAt, new Date(Date.now() - 60000)))).limit(3)
     if (recent.length >= 3) throw new Error('Too many verification attempts')
-    await tx.update(verificationTransaction).set({ status: 'cancelled', result: null, completionHash: null }).where(and(eq(verificationTransaction.sessionId, sessionId), inArray(verificationTransaction.status, ['pending', 'received'])))
+    const cancelled = await tx.update(verificationTransaction).set({ status: 'cancelled', result: null, completionHash: null }).where(and(eq(verificationTransaction.sessionId, sessionId), inArray(verificationTransaction.status, ['pending', 'received']))).returning({ id: verificationTransaction.id })
     await tx.insert(verificationTransaction).values({ id, userId, sessionId, provider: 'altid', environment: config.environment, status: 'pending', createdAt: new Date(), expiresAt: new Date(Date.now() + 180000), resumeQuery })
+    return cancelled.map((row) => row.id)
   })
+  for (const cancelledId of cancelledIds) provider.cancel(cancelledId)
   try {
     const started = await provider.start({ transactionId: id, browserSessionId: sessionId, userAgent })
+    const [current] = await db.select({ status: verificationTransaction.status }).from(verificationTransaction).where(eq(verificationTransaction.id, id)).limit(1)
+    if (current?.status !== 'pending') throw new Error('Verification transaction superseded')
     return { id, ...started }
   } catch (error) {
-    await db.update(verificationTransaction).set({ status: 'failed' }).where(eq(verificationTransaction.id, id))
+    provider.cancel(id)
+    await db.update(verificationTransaction).set({ status: 'failed' }).where(and(eq(verificationTransaction.id, id), eq(verificationTransaction.status, 'pending')))
     throw error
   }
 }
