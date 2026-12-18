@@ -26,9 +26,22 @@ export function altIdAvailable(env: PrivateEnvironment, config: IdunConfig) {
 
 export function createAltIdProvider(env: PrivateEnvironment, config: IdunConfig, stores: (transactionId: string) => AltIdLoginStore, replayGuard: ReplayGuard, getStatus: VerificationProvider['status']): VerificationProvider {
   // Non-extractable ephemeral response keys stay in this one Bun process. Restarts fail closed.
-  const active = new Map<string, { session: AltIdLoginSession, request: string }>()
+  type ActiveEntry =
+    | { state: 'reserved', expiresAt: number, timeout: ReturnType<typeof setTimeout> }
+    | { state: 'active', expiresAt: number, timeout: ReturnType<typeof setTimeout>, session: AltIdLoginSession, request: string }
+  const active = new Map<string, ActiveEntry>()
+  const release = (id: string) => {
+    const entry = active.get(id)
+    if (entry) clearTimeout(entry.timeout)
+    active.delete(id)
+  }
+  const expiry = (id: string, expiresAt: number) => {
+    const timeout = setTimeout(() => active.delete(id), Math.max(0, expiresAt - Date.now()))
+    timeout.unref()
+    return timeout
+  }
   const sweep = () => {
-    for (const [id, entry] of active) if (entry.session.presentation.expiresAt <= Date.now()) active.delete(id)
+    for (const [id, entry] of active) if (entry.expiresAt <= Date.now()) release(id)
   }
   let credentials: Promise<Awaited<ReturnType<typeof loadAltIdPkcs12>>> | undefined
   async function loadCredentials() {
@@ -50,29 +63,39 @@ export function createAltIdProvider(env: PrivateEnvironment, config: IdunConfig,
     status: getStatus,
     async start({ transactionId, browserSessionId, userAgent }) {
       sweep()
-      if (active.size >= 1000) throw new Error('Verifier capacity reached')
       const origin = env.ALTID_PUBLIC_ORIGIN ?? config.origin
       if (new URL(origin).origin !== origin || !origin.startsWith('https://')) throw new Error('Public verifier HTTPS origin required')
-      const signed = await createAltIdLoginRequest({
-        ...await loadCredentials(), registrationToken: (await readFile(env.ALTID_REGISTRATION_TOKEN_FILE!, 'utf8')).trim(),
-        environment: config.environment, recipientName: env.ALTID_RECIPIENT_NAME!, claims: [{ attribute: 'full_name', retain: false }],
-        browserSessionId, browser: detectBrowser(userAgent), ttlSeconds: 180,
-        requestUri: `${origin}/api/verification/altid/request/${transactionId}`,
-        responseUri: `${origin}/api/verification/altid/response/${transactionId}`,
-        redirectUri: `${config.origin}/api/verification/altid/complete`
-      })
-      active.set(transactionId, { session: signed.session, request: signed.requestObjectJwt })
-      setTimeout(() => active.delete(transactionId), 180000).unref()
-      return { walletUrl: signed.walletUrl, expiresAt: new Date(signed.session.presentation.expiresAt) }
+      if (active.size >= 1000) throw new Error('Verifier capacity reached')
+      const reservationExpiresAt = Date.now() + 180000
+      active.set(transactionId, { state: 'reserved', expiresAt: reservationExpiresAt, timeout: expiry(transactionId, reservationExpiresAt) })
+      try {
+        const signed = await createAltIdLoginRequest({
+          ...await loadCredentials(), registrationToken: (await readFile(env.ALTID_REGISTRATION_TOKEN_FILE!, 'utf8')).trim(),
+          environment: config.environment, recipientName: env.ALTID_RECIPIENT_NAME!, claims: [{ attribute: 'full_name', retain: false }],
+          browserSessionId, browser: detectBrowser(userAgent), ttlSeconds: 180,
+          requestUri: `${origin}/api/verification/altid/request/${transactionId}`,
+          responseUri: `${origin}/api/verification/altid/response/${transactionId}`,
+          redirectUri: `${config.origin}/api/verification/altid/complete`
+        })
+        if (active.get(transactionId)?.state !== 'reserved') throw new Error('Transaction unavailable')
+        release(transactionId)
+        const expiresAt = signed.session.presentation.expiresAt
+        active.set(transactionId, { state: 'active', expiresAt, timeout: expiry(transactionId, expiresAt), session: signed.session, request: signed.requestObjectJwt })
+        return { walletUrl: signed.walletUrl, expiresAt: new Date(expiresAt) }
+      } catch (error) {
+        release(transactionId)
+        throw error
+      }
     },
     async request(transactionId) { sweep()
- return active.get(transactionId)?.request ?? null },
+ const entry = active.get(transactionId)
+ return entry?.state === 'active' ? entry.request : null },
     async receive(transactionId, response) {
       sweep()
       const entry = active.get(transactionId)
-      if (!entry) throw new Error('Expired or unavailable transaction')
+      if (entry?.state !== 'active') throw new Error('Expired or unavailable transaction')
       // Remove even on failure. One response attempt per transaction.
-      active.delete(transactionId)
+      release(transactionId)
       const backend = createAltIdCredentialBackend({
         issuerCertificates: certificates(await readFile(env.ALTID_ISSUER_CERTIFICATES_FILE!, 'utf8')),
         statusCertificates: certificates(await readFile(env.ALTID_STATUS_CERTIFICATES_FILE!, 'utf8')),
@@ -91,6 +114,6 @@ export function createAltIdProvider(env: PrivateEnvironment, config: IdunConfig,
       if (!result.validUntil) throw new Error('Missing validity')
       return { provider: 'altid', credentialType: result.docType, expiresAt: new Date(Math.min(result.validUntil, Date.now() + 24 * 60 * 60 * 1000)), assurance: 'pid-holder-bound' }
     },
-    cancel(transactionId) { active.delete(transactionId) }
+    cancel(transactionId) { release(transactionId) }
   }
 }
